@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1f4d3a">
+<title>תרגול לבוחן בבנייה ירוקה</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#1f4d3a; --green-2:#2e6a51; --green-soft:#e6efe9;
+  --cream:#f6f2e7; --card:#fff; --border:#dcd5c3;
+  --text:#1c2924; --muted:#56665e;
+  --ok:#1b6e3f; --ok-bg:#e1f3e8; --bad:#a8261d; --bad-bg:#fbe8e5;
+  --warn:#8a5a00;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:'Assistant',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;background:var(--cream);color:var(--text);font-size:17px;line-height:1.55;overflow-wrap:break-word}
+a{color:var(--green)}
+bdi[dir=ltr],.ltr{direction:ltr;unicode-bidi:isolate}
+bdi[dir=ltr]{display:inline-block;max-width:100%;text-indent:0}
+header.top{position:sticky;top:0;z-index:10;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 14px;min-height:52px}
+header.top a.brand{color:#fff;text-decoration:none;font-weight:800;font-size:18px;display:flex;align-items:center;min-height:44px}
+#hdr-extra{font-weight:700}
+main{max-width:760px;margin:0 auto;padding:16px 14px calc(96px + env(safe-area-inset-bottom))}
+h1{font-size:24px;margin:4px 0 12px;color:var(--green)}
+h2{font-size:20px;margin:18px 0 10px;color:var(--green)}
+h3{font-size:17px;margin:14px 0 6px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;margin:12px 0;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.muted{color:var(--muted)}
+.small{font-size:15px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;min-width:44px;padding:10px 16px;border-radius:12px;border:2px solid var(--green);background:#fff;color:var(--green);font:inherit;font-weight:700;text-decoration:none;cursor:pointer;text-align:center}
+.btn.primary{background:var(--green);color:#fff}
+.btn.ghost{border-color:transparent;background:transparent;padding:8px 10px}
+.btn.danger{border-color:var(--bad);color:var(--bad)}
+.btn.block{display:flex;width:100%}
+.btn:disabled{opacity:.5;cursor:default}
+.btn:focus-visible,.opt:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #e2a400;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:420px){.grid2{grid-template-columns:1fr}}
+.menu-btn{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:right;padding:14px;border-radius:14px;border:1px solid var(--border);background:#fff;color:var(--text);text-decoration:none;min-height:64px}
+.menu-btn strong{color:var(--green);font-size:18px}
+.menu-btn span{color:var(--muted);font-size:15px}
+.countdown{background:var(--green);color:#fff;border:0}
+.countdown .big{font-size:40px;font-weight:800;line-height:1.1}
+.bar{height:10px;border-radius:6px;background:#ebe5d6;overflow:hidden}
+.bar>span{display:block;height:100%;background:var(--green-2)}
+.topic-row{display:block;padding:10px 0;border-bottom:1px solid #eee7d6;color:inherit;text-decoration:none}
+.topic-row:last-child{border-bottom:0}
+.topic-row .head{display:flex;justify-content:space-between;gap:8px;margin-bottom:4px}
+.tag{display:inline-block;background:var(--green-soft);color:var(--green);border-radius:999px;padding:2px 10px;font-size:14px;font-weight:700}
+.qtext{font-size:19px;color:var(--text);margin:10px 0 14px;font-weight:700}
+.options{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;align-items:flex-start;gap:10px;width:100%;min-height:48px;padding:12px;border:2px solid var(--border);border-radius:12px;background:#fff;font:inherit;color:inherit;text-align:right;cursor:pointer}
+.opt .badge{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#eef1ec;font-weight:800}
+.opt .txt{flex:1;min-width:0;padding-top:2px}
+.opt.selected{border-color:var(--green);background:var(--green-soft)}
+.opt.correct{border-color:var(--ok);background:var(--ok-bg)}
+.opt.correct .badge{background:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt.wrong .badge{background:var(--bad);color:#fff}
+.opt[disabled]{cursor:default}
+.feedback{margin-top:14px;padding:12px;border-radius:12px;font-weight:700}
+.feedback.ok{background:var(--ok-bg);color:var(--ok)}
+.feedback.bad{background:var(--bad-bg);color:var(--bad)}
+.explain{margin:10px 0 4px}
+.source{color:var(--muted);font-size:15px;margin:4px 0 0}
+.hint{color:var(--muted);font-size:14px;margin:12px 0 0}
+.progress{height:6px;background:#e7e0cf;border-radius:4px;overflow:hidden;margin:4px 0 6px}
+.progress>span{display:block;height:100%;background:var(--green)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{min-height:44px;min-width:44px;padding:6px 12px;border-radius:999px;border:2px solid var(--border);background:#fff;font:inherit;font-weight:700;color:var(--text);cursor:pointer}
+.chip.on{border-color:var(--green);background:var(--green);color:#fff}
+.chip.done{border-color:var(--green-2);background:var(--green-soft)}
+.chip.cur{outline:3px solid #e2a400;outline-offset:1px}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;margin:8px 0;border:1px solid var(--border);border-radius:10px;background:#fff}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:8px 10px;border-bottom:1px solid #eee7d6;text-align:right;white-space:nowrap;vertical-align:top}
+th:first-child,td:first-child{white-space:normal;min-width:7em}
+th{background:#f1ede1;color:var(--green);font-weight:800}
+td.num,th.num{text-align:left;direction:ltr;unicode-bidi:isolate}
+tr.sum td{font-weight:800;background:#faf8f1}
+.caption{font-size:14px;color:var(--muted);margin:2px 0 0}
+.fields{display:grid;gap:10px;margin-top:12px}
+.field{display:grid;grid-template-columns:1fr minmax(0,150px);gap:8px;align-items:center;padding:8px 0;border-bottom:1px dashed #e5ddca}
+.field label{font-weight:700}
+.field .unit{font-weight:400;color:var(--muted);font-size:14px}
+.field .res{grid-column:1/-1;font-size:15px}
+.field .res.ok{color:var(--ok)} .field .res.bad{color:var(--bad)}
+input[type=text],input[type=number],select{font:inherit;font-size:16px;min-height:44px;width:100%;padding:8px 10px;border:2px solid var(--border);border-radius:10px;background:#fff;color:var(--text)}
+input.ok{border-color:var(--ok);background:var(--ok-bg)} input.bad,select.bad{border-color:var(--bad);background:var(--bad-bg)}
+select.ok{border-color:var(--ok);background:var(--ok-bg)}
+.steps{margin:8px 0 0;padding-inline-start:22px}
+.steps li{margin:6px 0}
+.formula{direction:ltr;unicode-bidi:isolate;text-align:left;background:#f4f7f3;border:1px solid #d6e2d9;border-radius:10px;padding:10px 12px;font-weight:700;font-size:16px;margin:6px 0}
+.formula .seg{display:block}
+.formula .nb{display:inline-block;white-space:nowrap}
+.formula small{font-weight:400;color:var(--muted)}
+.fdesc{margin:0 0 12px;font-size:15px;color:var(--muted)}
+.placeholder{border:2px dashed var(--green-2);border-radius:14px;padding:18px;text-align:center;color:var(--green);background:#fbfaf5}
+.timer{font-variant-numeric:tabular-nums;font-weight:800}
+.timer.low{color:#ffd0c8}
+.score{font-size:48px;font-weight:800;color:var(--green);line-height:1}
+.switch{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}
+.switch label{display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:8px;border:2px solid var(--border);border-radius:12px;cursor:pointer;text-align:center;font-weight:700;background:#fff}
+.switch input{position:absolute;opacity:0;pointer-events:none}
+.switch label:has(input:checked){border-color:var(--green);background:var(--green-soft);color:var(--green)}
+.switch label:has(input:focus-visible){outline:3px solid #e2a400;outline-offset:2px}
+.layer{border:1px solid var(--border);border-radius:12px;padding:10px;margin:8px 0;background:#fffefa}
+.layer .lhead{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px}
+.layer .lgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.layer .lgrid label,.lab{display:block;font-size:14px;color:var(--muted);font-weight:700}
+.chk{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:700;cursor:pointer}
+.chk input{width:22px;height:22px;accent-color:var(--green)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:10px}
+.stat{background:#f7f5ee;border-radius:10px;padding:10px}
+.stat .k{font-size:14px;color:var(--muted);font-weight:700}
+.stat .v{font-size:20px;font-weight:800}
+.pass{color:var(--ok)} .fail{color:var(--bad)}
+nav.bottom{position:fixed;bottom:0;inset-inline:0;z-index:10;background:#fff;border-top:1px solid var(--border);display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:env(safe-area-inset-bottom)}
+nav.bottom a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:56px;text-decoration:none;color:var(--muted);font-size:13px;font-weight:700;gap:1px}
+nav.bottom a .ic{font-size:19px;line-height:1}
+nav.bottom a.on{color:var(--green);background:var(--green-soft)}
+.review{border-inline-start:5px solid var(--border)}
+.review.ok{border-inline-start-color:var(--ok)} .review.bad{border-inline-start-color:var(--bad)}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+.kbd{display:inline-block;border:1px solid var(--border);border-radius:4px;padding:0 5px;font-size:13px;background:#fff}
+@media (prefers-reduced-motion:no-preference){.bar>span,.progress>span{transition:width .2s}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a href="#home" class="brand">🌿 בנייה ירוקה · תרגול</a>
+  <span id="hdr-extra"></span>
+</header>
+<main id="app" tabindex="-1"></main>
+<nav class="bottom" aria-label="ניווט ראשי">
+  <a href="#home" data-nav="home"><span class="ic" aria-hidden="true">⌂</span>בית</a>
+  <a href="#practice" data-nav="practice"><span class="ic" aria-hidden="true">?</span>אמריקאי</a>
+  <a href="#exam" data-nav="exam"><span class="ic" aria-hidden="true">⏱</span>מבחן</a>
+  <a href="#calc" data-nav="calc"><span class="ic" aria-hidden="true">∑</span>חישוב</a>
+  <a href="#formulas" data-nav="formulas"><span class="ic" aria-hidden="true">ƒ</span>נוסחאות</a>
+</nav>
+
+<!-- השאלות מוטמעות כאן מתוך questions.json (להרצה: node embed.mjs) כדי שהאתר יעבוד גם מ-file:// -->
+<script type="application/json" id="questions-data">{"version":1,"generated":"2026-12-15","count":125,"topics":{"בידוד תרמי ומסה תרמית":24,"ת״י 1045 חלק 1":27,"חומרי בנייה והשפעתם":21,"תכנון ביו-אקלימי":17,"ת״י 5281":36},"questions":[{"id":"q001","topic":"בידוד תרמי ומסה תרמית","source":"הרצאה 4 שקף 2","question":"איזו אנרגיה נצרכת בתהליך הקמת המבנה (ייצור חומרים, הובלה ובנייה)?","options":["אנרגיית תפעול","אנרגיית מיחזור","אנרגיה אגורה","אנרגיה מתחדשת"],"answer":2,"explanation":"אנרגיה אגורה נצרכת בהקמה; אנרגיית תפעול בתקופת המגורים (חימום, קירור, אוורור); אנרגיית מיחזור אחרי המגורים (הריסה, מיחזור, הטמנה)."},{"id":"q002","topic":"בידוד תרמי ומסה תרמית","source":"הרצאה 4 שקף 2","question":"חימום, קירור ואוורור של דירה בזמן המגורים נכללים ב:","options":["פחמן אגור","אנרגיה אגורה","אנרגיית תפעול","אנרגיית מיחזור"],"answer":2,"explanation":"אנרגיית התפעול היא האנרגיה שנצרכת בתקופת השימוש במבנה."},{"id":"q003","topic":"בידוד תרמי ומסה תרמית","source":"הרצאה 4 שקף 3","question":"מהן שלוש הדרכים למעבר אנרגיה (חום)?","options":["הולכה, עיבוי, אידוי","קרינה, הולכה, הסעה","הסעה, אגירה, פליטה","קרינה, בליעה, החזרה"],"answer":1,"explanation":"חום עובר בהולכה (דרך חומר), בהסעה (בתנועת אוויר) ובקרינה."},{"id":"q004","topic":"בידוד תרמי ומסה תרמית","source":"הרצאה 4 שקף 4","question":"כשקרינה פוגעת במשטח, מה יכול לקרות לה?","options":["בליעה, העברה והחזרה","רק בליעה והחזרה","הולכה, הסעה ואגירה","רק העברה"],"answer":0,"explanation":"שקף 4: מעבר אנרגיה בקרינה – בליעה, העברה והחזרה."},{"id":"q005","topic":"בידוד תרמי ומסה תרמית","source":"הרצאה 4 שקף 5","question":"לחומר יש מוליכות תרמית נמוכה. מה נכון לגביו?","options":["הוא אוגר חום טוב","יש לו קיבול חום גבוה","יש לו התנגדות תרמית גבוהה, כלומר הוא מבודד טוב","יש לו מסה תרמית גבוהה"],"answer":2,"explanation":"מוליכות נמוכה פירושה התנגדות גבוהה ובידוד טוב. קיבול חום גבוה הוא תכונה אחרת: מסה תרמית ויכולת אגירה."},{"id":"q006","topic":"בידוד תרמי ומסה תרמית","source":"הרצאה 4 שקף 5","question":"מהן היחידות של מוליכות תרמית λ?","options":["W/m²·K","m²·K/W","W/m·K","J/kg·K"],"answer":2,"explanation":"מוליכות: W/(m·K). קיבול חום סגולי: J/(kg·K). התנגדות: m²·K/W. מקדם העברה U: W/(m²·K)."},{"id":"q007","topic":"בידוד תרמי ומסה תרמית","source":"הרצאה 4 שקף 8","question":"איך מחשבים קיבול חום נפחי?","options":["C = 1/R","C = λ·d","C = d/λ","C = ρ·cp (צפיפות × חום סגולי)"],"answer":3,"explanation":"קיבול חום נפחי הוא מכפלת הצפיפות בחום הסגולי. לבטון: 2400 × 0.85 ≈ 2040 kJ/m³K."},{"id":"q008","topic":"בידוד תרמי ומסה תרמית","source":"הרצאה 4 שקף 8","question":"לפי הטבלה בשקף, לאיזה חומר יש קיבול החום הנפחי הגבוה ביותר?","options":["בטון תאי (570 kJ/m³K)","בטון (2040 kJ/m³K)","מים (4180 kJ/m³K)","אוויר (1.5 kJ/m³K)"],"answer":2,"explanation":"למים חום סגולי גבוה מאוד (4.18), ולכן קיבול החום הנפחי שלהם הוא הגבוה ביותר בטבלה."},{"id":"q009","topic":"בידוד תרמי ומסה תרמית","source":"הרצאה 4 שקף 13","question":"באיזו תצורת קיר משרעת הטמפרטורה היחסית בפנים היא הקטנה ביותר (כ-0.1)?","options":["כל התצורות זהות כי ההתנגדות זהה","בנייה קלה ללא מסה","מסה חיצונית: בטון בחוץ ובידוד בפנים","מסה פנימית: בטון בפנים ובידוד בחוץ"],"answer":3,"explanation":"בשקף 13: מסה פנימית ≈ 0.1, מסה חיצונית ≈ 0.5, בנייה קלה ≈ 0.7."},{"id":"q010","topic":"בידוד תרמי ומסה תרמית","source":"הרצאה 4 שקף 13","question":"מהי משרעת הטמפרטורה היחסית בפנים בבנייה קלה (בלי מסה) עם 3 ס״מ קל-קר, לפי השקף?","options":["כ-0.1","כ-0.5","כ-0.25","כ-0.7"],"answer":3,"explanation":"בלי מסה תרמית אין מה שימתן את התנודות, ולכן המשרעת בפנים היא הגדולה ביותר (≈0.7)."},{"id":"q011","topic":"בידוד תרמי ומסה תרמית","source":"הרצאה 4 שקף 12","question":"לפי Tsurf = Tout + I·α/h0, מה יוריד את טמפרטורת פני השטח של קיר חשוף לשמש?","options":["גוון כהה (α גדול)","עלייה בעוצמת הקרינה I","גוון בהיר (α קטן) או רוח חזקה יותר (h0 גדול)","הקטנת h0"],"answer":2,"explanation":"α במונה: גוון בהיר מקטין את החימום. h0 במכנה וגדל עם מהירות הרוח (h0 = 3.8 + 1.8V)."},{"id":"q012","topic":"בידוד תרמי ומסה תרמית","source":"הרצאה 4 שקף 18","question":"מהי ההתנגדות התרמית r של שכבה הומוגנית?","options":["המוליכות כפול העובי: r = λ·d","r = 1/U","עובי השכבה במטרים חלקי המוליכות: r = d/λ","r = ρ·d"],"answer":2,"explanation":"לפי ת״י 1045 חלק 0: r = d/λ, ו-r של אלמנט הוא סכום ה-r של שכבותיו."},{"id":"q013","topic":"בידוד תרמי ומסה תרמית","source":"הרצאה 4 שקף 20","question":"מהו הקשר בין R (התנגדות כוללת) ל-r (התנגדות אופיינית)?","options":["R = 1/hin + r + 1/hout","R = 1/r","R = r × U","R = r − 0.17"],"answer":0,"explanation":"R כוללת גם את התנגדויות שכבות הגבול הפנימית והחיצונית. U = 1/R."},{"id":"q014","topic":"בידוד תרמי ומסה תרמית","source":"הרצאה 4 שקף 21","question":"לפי טבלה ב-2, מהו סכום ההתנגדויות הפניות (1/hsi + 1/hse) לקיר שהוא אלמנט מעטפת?","options":["0.21","0.14","0.17","0.26"],"answer":2,"explanation":"0.13 בצד הפנימי + 0.04 בצד החיצוני = 0.17. 0.26 הוא הסכום לקיר שהוא אלמנט הפרדה (0.13 + 0.13)."},{"id":"q015","topic":"בידוד תרמי ומסה תרמית","source":"הרצאה 4 שקף 21","question":"מהי ההתנגדות הפנית?","options":["ההתנגדות של שכבת הטיח הפנימית","ההפרש בין R ל-U","ההתנגדות של שכבת הבידוד","ההתנגדות של שכבת הגבול שנוצרת בין הרכיב לבין האוויר הסמוך לו"],"answer":3,"explanation":"ההגדרה מופיעה בשקפים 20–21."},{"id":"q016","topic":"בידוד תרמי ומסה תרמית","source":"הרצאה 4 שקפים 23, 39","question":"בקיר עם בידוד פנימי, איך מחשבים את המסה ליחידת שטח של שכבות הבטון והטיח שמחוץ לבידוד?","options":["מכפילים את המסה שלהן ב-2","לוקחים 50% מהמסה שלהן","לא סופרים אותן בכלל","לוקחים את כל המסה"],"answer":1,"explanation":"מסה שנמצאת מחוץ לבידוד פחות אפקטיבית, ולכן מכפילים ב-0.5. בדוגמה בשקף 39 הבטון נספר כ-240 ולא כ-480."},{"id":"q017","topic":"בידוד תרמי ומסה תרמית","source":"הרצאה 4 שקף 23","question":"בקיר חד-שכבתי שהבידוד בו מפוזר אחיד בכל העובי (למשל קיר בלוקים), איך מחשבים את המסה?","options":["לוקחים את מלוא המסה של הקיר","לא מחשבים מסה לקיר כזה","לוקחים חצי מהמסה","סופרים רק את חצי העובי הפנימי"],"answer":0,"explanation":"סעיף 8.2: בקיר חד-שכבתי לוקחים את מלוא המסה."},{"id":"q018","topic":"בידוד תרמי ומסה תרמית","source":"הרצאה 4 שקפים 35, 39","question":"אותו קיר (טיח, בטון 20, פוליסטירן 3, טיח) באזור ב. למה כשהבידוד פנימי הדרישה מחמירה יותר מאשר כשהבידוד חיצוני?","options":["כי ההתנגדות r של הקיר קטנה","כי בבידוד פנימי צריך להוסיף 0.5 לדרישה","כי באזור ב אסור בידוד פנימי","כי המסה האפקטיבית קטנה (295 לעומת 535 ק״ג/מ״ר), ובמסה קטנה הדרישה ל-r גבוהה יותר"],"answer":3,"explanation":"r זהה (1.12) בשני המקרים. השתנתה רק המסה האפקטיבית, ולכן גם השורה בטבלה 1."},{"id":"q019","topic":"בידוד תרמי ומסה תרמית","source":"הרצאה 4 שקף 47","question":"מהם שני היתרונות של בידוד חיצוני (מסה פנימית) לפי השקפים?","options":["הוא מגדיל את המשרעת בפנים ומשפר אוורור","הוא זול יותר וקל לביצוע","הוא מגדיל את השטח הפנימי ומונע עיבוי בחלונות","המסה התרמית אפקטיבית יותר (ולכן דרישות הבידוד מקלות) ויש פחות גשרים תרמיים"],"answer":3,"explanation":"שקף 47: בבידוד חיצוני המסה פנימית ויעילה יותר, והבידוד מצמצם מאוד את הגשרים התרמיים."},{"id":"q020","topic":"בידוד תרמי ומסה תרמית","source":"הרצאה 4 שקף 47","question":"בבידוד פנימי, עד איזה מרחק מקיר החוץ צריך בדרך כלל לבודד את התקרות והרצפות כדי לטפל בגשר התרמי?","options":["לכל אורך התקרה","1.0 מטר לפחות","0.5 מטר לפחות","0.2 מטר לפחות"],"answer":2,"explanation":"שקף 47 ונספח א בתקן: שכבה עם r של 0.5 לפחות, עד עומק של 0.5 מ׳ לפחות מהפינה."},{"id":"q021","topic":"בידוד תרמי ומסה תרמית","source":"הרצאה 4 שקף 46","question":"מהן שתי הבעיות העיקריות שגשר תרמי יוצר?","options":["סדקים בבטון וחדירת מים","רעש ורעידות","דליפת גז ראדון","עיבוי (ומכאן עובש וסכנה בריאותית) והפסדי אנרגיה"],"answer":3,"explanation":"שקף 46: עיבוי ונקודות שנוטות לעובש, והפסדי אנרגיה של עד כ-30%."},{"id":"q022","topic":"בידוד תרמי ומסה תרמית","source":"הרצאה 4 שקף 46","question":"מה נכון לגבי ההשפעה של גשרים תרמיים כשהמעטפת מבודדת יותר?","options":["הם הופכים לחלק מהבידוד","ההשפעה היחסית שלהם גדלה","ההשפעה שלהם נעלמת","ההשפעה שלהם לא משתנה"],"answer":1,"explanation":"ככל שהמעטפת מבודדת יותר, נקודת הכשל (הגשר) אחראית לחלק גדול יותר מההפסדים."},{"id":"q023","topic":"בידוד תרמי ומסה תרמית","source":"הרצאה 4 שקף 58","question":"בקירות חוץ מבלוקים, איפה נוצרים בעיקר הגשרים התרמיים שצריך לבודד?","options":["אין בהם גשרים תרמיים","במפגשים עם עמודי וחגורות בטון","באמצע שטח הבלוקים","רק בפתחי חלונות"],"answer":1,"explanation":"שקף 58: צריך לבודד את המפגשים בין קירות הבלוקים לבין העמודים וחגורות הבטון."},{"id":"q024","topic":"בידוד תרמי ומסה תרמית","source":"הרצאה 4 שקף 44","question":"לפי טבלת הערכים המומלצים (קריטריונים לבנייה ירוקה של מפעל הפיס), מהי ההתנגדות המומלצת לתקרה עליונה באזור ד?","options":["1.60","3.20","2.40","1.50"],"answer":1,"explanation":"מומלץ: תקרה עליונה 2.00/2.40/2.80/3.20 באזורים א–ד, וזה יותר מהדרישה בת״י 1045 (1.50)."},{"id":"q025","topic":"ת״י 1045 חלק 1","source":"ת״י 1045 חלק 1 סעיף 7.1","question":"לפי מה נקבעת ההתנגדות התרמית המזערית לתכן של אלמנט מעטפת בבנייה רגילה?","options":["סוג האלמנט, המסה ליחידת שטח ואזור האקלים","מספר הקומות בבניין","כיוון החזית והגוון","רק אזור האקלים"],"answer":0,"explanation":"טבלה 1 בנויה לפי סוג אלמנט × מסה × אזור אקלים."},{"id":"q026","topic":"ת״י 1045 חלק 1","source":"ת״י 1045 חלק 1 טבלה 1","question":"מה קורה לדרישה ל-r של קיר חוץ כשהמסה ליחידת שטח עולה?","options":["הדרישה עולה","הדרישה תלויה רק באזור","הדרישה יורדת","הדרישה לא משתנה"],"answer":2,"explanation":"מסה תרמית מקזזת חלק מהצורך בבידוד. למשל באזור ב: 1.50 במסה ≤100, ו-0.70 במסה ≥300."},{"id":"q027","topic":"ת״י 1045 חלק 1","source":"ת״י 1045 חלק 1 טבלה 1","question":"מהי הדרישה ל-r של קיר חוץ במסה של 300 ק״ג/מ״ר ומעלה באזור ב?","options":["0.70","0.90","0.60","1.50"],"answer":0,"explanation":"טבלה 1: א 0.60, ב 0.70, ג 0.80, ד 0.90."},{"id":"q028","topic":"ת״י 1045 חלק 1","source":"ת״י 1045 חלק 1 טבלה 1","question":"מהי הדרישה ל-r של תקרה עליונה בבנייה רגילה?","options":["1.50 בכל האזורים, בלי תלות במסה","1.25 באזור א ו-1.65 באזור ד","2.00 בכל האזורים","תלוי במסה"],"answer":0,"explanation":"בטבלה 1 התקרה העליונה היא 1.50 לכל האזורים. ערכים כמו 1.25 ו-1.65 שייכים לתקרה מתחת לחללי גג."},{"id":"q029","topic":"ת״י 1045 חלק 1","source":"ת״י 1045 חלק 1 טבלה 1 הערה (ב)","question":"איך קובעים את הדרישה לאלמנט שהמסה שלו נמצאת בין שתי שורות בטבלה 1?","options":["לוקחים תמיד את הערך הגבוה","בביון ליניארי","מעגלים את המסה לשורה הקרובה","לוקחים תמיד את הערך הנמוך"],"answer":1,"explanation":"הערה (ב) לטבלה 1: ערכים למסות שאינן בטבלה ייקבעו בביון ליניארי."},{"id":"q030","topic":"ת״י 1045 חלק 1","source":"ת״י 1045 חלק 1 סעיף 7.2.9","question":"תקרה עליונה בגוון כהה (α ≥ 0.6). מהי הדרישה ל-r?","options":["2.0","1.8","1.5","2.5"],"answer":0,"explanation":"סעיף 7.2.9: כשגוון התקרה העליונה כהה, הדרישה עולה ל-2.0."},{"id":"q031","topic":"ת״י 1045 חלק 1","source":"ת״י 1045 חלק 1 סעיף 7.2.9","question":"קיר חוץ בגוון כהה (α ≥ 0.6) באזור ד. בכמה מגדילים את הדרישה מטבלה 1?","options":["ב-0.2","ב-0.3","לא מגדילים","ב-0.5"],"answer":3,"explanation":"באזורים א, ב ו-ג מוסיפים 0.3, ובאזור ד מוסיפים 0.5."},{"id":"q032","topic":"ת״י 1045 חלק 1","source":"ת״י 1045 חלק 1 סעיף 7.2.10","question":"באזור ד, תקרה מתחת לחלל גג עם כיסוי בהיר (α ≤ 0.45). מהי הדרישה?","options":["1.25","2.0","1.65","1.45"],"answer":3,"explanation":"הערך בטבלה (1.65) מניח כיסוי כהה כמו רעפים אדומים. עם כיסוי בהיר הדרישה יורדת ל-1.45."},{"id":"q033","topic":"ת״י 1045 חלק 1","source":"ת״י 1045 חלק 1 סעיף 7.2.2","question":"באילו תנאים מותרים גשרים תרמיים בקיר חוץ בלי טיפול, בחדר שאינו חדר שינה או ממ״ד?","options":["רוחב כל גשר עד 35 ס״מ, ושטח כל הגשרים עד 15% משטח הקיר המלא","אסורים גשרים תרמיים בכל מקרה","רוחב עד 35 ס״מ בלבד","רוחב עד 50 ס״מ ושטח עד 20%"],"answer":0,"explanation":"סעיף 7.2.2: שני התנאים יחד. שטח הקיר כולל פתחים ומחושב מציר לציר."},{"id":"q034","topic":"ת״י 1045 חלק 1","source":"ת״י 1045 חלק 1 סעיף 7.2.2","question":"מה הדין לגבי גשרים תרמיים בחדרי שינה ובממ״דים?","options":["אין דרישה","מותרים עד 15% מהקיר","מותרים עד 35 ס״מ","חובה לטפל בהם לפי סעיף 10"],"answer":3,"explanation":"בחדרי שינה ובממ״דים כל גשר תרמי מטופל בגישה מרשמית, חישובית או תפקודית."},{"id":"q035","topic":"ת״י 1045 חלק 1","source":"ת״י 1045 חלק 1 סעיף 10","question":"מהן שלוש הגישות לתכנון הבידוד של גשרים תרמיים בחדרי שינה?","options":["מרשמית, ביצועית ותפעולית","מקדמית, שלב א ושלב ב","מרשמית, חישובית ותפקודית","פסיבית, אקטיבית והיברידית"],"answer":2,"explanation":"סעיף 10.1: מרשמית (פרטים בנספח א), 10.2: חישובית (θcr), 10.3: תפקודית (טמפרטורת טל)."},{"id":"q036","topic":"ת״י 1045 חלק 1","source":"ת״י 1045 חלק 1 סעיף 10.2","question":"בגישה החישובית, מתי הגשר התרמי עומד בדרישה?","options":["כש-θsi,min ≥ טמפרטורת הטל","כש-θsi,min ≥ 20°C","כשהטמפרטורה המזערית בפני השטח הפנימיים ≥ טמפרטורת פני השטח הגבולית: θsi,min ≥ θcr","כש-r של הגשר ≥ 0.5"],"answer":2,"explanation":"בגישה החישובית משווים ל-θcr מטבלה 5. בגישה התפקודית משווים ל-θd (טמפרטורת הטל)."},{"id":"q037","topic":"ת״י 1045 חלק 1","source":"ת״י 1045 חלק 1 סעיף 10.3","question":"בגישה התפקודית, למה משווים את הטמפרטורה המזערית בפני השטח של הגשר?","options":["לטמפרטורת הטל בחדר θd","לטמפרטורת פני השטח הגבולית θcr","לטמפרטורת אוויר החוץ","ל-20°C"],"answer":0,"explanation":"מחשבים לחץ אדים חלקי pi, ממנו את θd, ובודקים ש-θsi,min ≥ θd."},{"id":"q038","topic":"ת״י 1045 חלק 1","source":"ת״י 1045 חלק 1 טבלה 7 (גיליון תיקון)","question":"חדר שינה בשטח נטו של 10 מ״ר. מהו מספר התכן של האנשים Np?","options":["3","4","2","1"],"answer":2,"explanation":"לפי גיליון התיקון: עד 8 מ״ר → 1; 8 עד 12 → 2; 12 עד 16 → 3; 16 ומעלה → 4."},{"id":"q039","topic":"ת״י 1045 חלק 1","source":"ת״י 1045 חלק 1 טבלה 5","question":"מהי טמפרטורת אוויר החוץ לחישוב גשרים תרמיים באזור ג?","options":["7.8°C","5.8°C","8.2°C","11.6°C"],"answer":1,"explanation":"טבלה 5/6: א 11.6, ב 7.8, ג 5.8, ד 8.2."},{"id":"q040","topic":"ת״י 1045 חלק 1","source":"ת״י 1045 חלק 1 סעיף 7.2.8","question":"קיר צמוד קרקע: על איזה חלק שלו חלה הדרישה להתנגדות תרמית?","options":["עד עומק 1 מ׳","רק על החלק שמעל הקרקע","על כל הקיר","רק על החלק העליון, עד עומק 2 מ׳ מתחת לפני הקרקע הסופיים"],"answer":3,"explanation":"סעיף 7.2.8: מעומק 2 מ׳ ומטה אין דרישה."},{"id":"q041","topic":"ת״י 1045 חלק 1","source":"ת״י 1045 חלק 1 סעיף 7.2.11","question":"מהי הדרישה ל-r של רצפה צמודת קרקע בבנייה רגילה?","options":["1.00","אין דרישה, חוץ מגשרים תרמיים במפגש עם קירות החוץ","כמו רצפה מעל חלל פתוח","0.50"],"answer":1,"explanation":"בבנייה רגילה אין דרישה (סעיף 7.2.11). בבנייה קלה הדרישה היא 0.50 (טבלה 3)."},{"id":"q042","topic":"ת״י 1045 חלק 1","source":"ת״י 1045 חלק 1 סעיף 7.2.4","question":"קיר מסך שהשכבה החיצונית שלו בחלק האטום היא זכוכית. מה קורה לדרישה?","options":["גדלה ב-0.3","קטנה ב-0.5","גדלה ב-0.5 לעומת טבלה 1","לא משתנה"],"answer":2,"explanation":"סעיף 7.2.4 (וגם 7.3.3 לבנייה קלה): תוספת של 0.5."},{"id":"q043","topic":"ת״י 1045 חלק 1","source":"ת״י 1045 חלק 1 סעיף 7.2.5","question":"מהי ההתנגדות המזערית של הכיסוי הפנימי של ארגז תריס גלילה?","options":["0.3","0.5","1.0","0.75"],"answer":1,"explanation":"סעיף 7.2.5. ארגז תריס הוא גשר תרמי שמופיע גם בשקף 61 בהרצאה 4."},{"id":"q044","topic":"ת״י 1045 חלק 1","source":"ת״י 1045 חלק 1 סעיף 7.2.1","question":"באזור ב, מה מותר לגבי קיר חוץ של ממ״ד שהמסה שלו 300 ק״ג/מ״ר או יותר?","options":["אין דרישה","הדרישה היא 1.50","חובה בידוד חיצוני","מותר שהדרישה תהיה 0.60 לפחות"],"answer":3,"explanation":"סעיף 7.2.1 (הערך הרגיל באזור ב הוא 0.70)."},{"id":"q045","topic":"ת״י 1045 חלק 1","source":"ת״י 1045 חלק 1 סעיף 7.2.12","question":"חלק מתקרת הדירה הוא רצפה של מרפסת גג בקומה שמעליה, ושטחו עד 20% משטח הדירה. מה מותר?","options":["r של 0.5","אין דרישה","r של 1.5 כמו תקרה עליונה","r של 0.8 לאותו חלק"],"answer":3,"explanation":"סעיף 7.2.12."},{"id":"q046","topic":"ת״י 1045 חלק 1","source":"ת״י 1045 חלק 1 סעיף 7.2.7","question":"קיר הפרדה בין דירה ללובי קומתי סגור. מהי הדרישה?","options":["כמו קיר חוץ","1.25","אין דרישה להתנגדות תרמית מזערית","0.45"],"answer":2,"explanation":"סעיף 7.2.7: לובי נחשב סגור כשהוא מוקף רק ביחידות תכנון ואין לו פתח לחוץ."},{"id":"q047","topic":"ת״י 1045 חלק 1","source":"ת״י 1045 חלק 1 טבלה 3","question":"מהי הדרישה ל-r של קיר חוץ בבנייה קלה באזור ב?","options":["0.70","1.75","1.50","2.00"],"answer":3,"explanation":"טבלה 3: א/ג 1.75, ב 2.00, ד 2.00. בבנייה קלה אין מסה שתקזז, ולכן הדרישות גבוהות יותר."},{"id":"q048","topic":"ת״י 1045 חלק 1","source":"ת״י 1045 חלק 1 סעיף 8","question":"מה מבטא המקדם H?","options":["מקדם מעבר חום פני של קיר","מקדם ההצללה של חלון","מקדם הבליעה של הגג","מקדם הפסדים ליחידת שטח רצפה, שמבטא את כושר הבידוד הכולל של יחידת התכנון"],"answer":3,"explanation":"H מחושב לפי ת״י 5280 חלק 1.1, ומגביל את שטף החום הכולל דרך המעטפת (קירות, גג, רצפה, זיגוג ודלתות)."},{"id":"q049","topic":"ת״י 1045 חלק 1","source":"ת״י 1045 חלק 1 סעיף 1","question":"על אילו מבנים חל ת״י 1045 חלק 1?","options":["בתי חולים ומוסדות חינוך","משרדים ומלונות","בנייני מגורים ובניינים דומים לשהות ממושכת עם לינה, כמו בתי אבות, מעונות ופנימיות","רק בתי מגורים פרטיים"],"answer":2,"explanation":"סעיף 1. לאזורים סיעודיים חל חלק 5, ולמוסדות חינוך חלק 2."},{"id":"q050","topic":"ת״י 1045 חלק 1","source":"ת״י 1045 חלק 1 סעיף 6","question":"איפה מוגדרת חלוקת הארץ לאזורי אקלים?","options":["ת״י 5282","ת״י 5281 חלק 0","ת״י 1045 חלק 0","ת״י 1045 חלק 10"],"answer":3,"explanation":"סעיף 6: לפי טבלה 1 בת״י 1045 חלק 10 (רשימת יישובים לפי אזורים)."},{"id":"q051","topic":"ת״י 1045 חלק 1","source":"ת״י 1045 חלק 1 נספח א","question":"בגישה המרשמית, מה מתאר בדרך כלל פרט 5 (בבידוד פנימי)?","options":["רשת למניעת סדקים","מחסום אדים","שכבת בידוד עם r של 0.5 לפחות, עד עומק 0.5 מ׳ לפחות מהפינה, בכל אזורי הארץ","שכבת בידוד לפי טבלה 1 לקיר חוץ"],"answer":2,"explanation":"טבלה א-1, פריט 5."},{"id":"q052","topic":"חומרי בנייה והשפעתם","source":"הרצאה 5 שקפים 8–9","question":"לפי ההשוואה בשקפים, לאיזו שיטת בנייה יש את האנרגיה האגורה הנמוכה ביותר ואת ההתנגדות התרמית הגבוהה ביותר?","options":["בלוק בטון עם טיח תרמי","בנייה קלה (גבס, צמר זכוכית ולוח צמנטי)","קיר ״ברנוביץ׳״","בטון מבודד"],"answer":1,"explanation":"סדר יורד של אנרגיה אגורה מסתיים בבנייה קלה, וסדר עולה של התנגדות תרמית מסתיים בבנייה קלה."},{"id":"q053","topic":"חומרי בנייה והשפעתם","source":"הרצאה 5 שקף 9","question":"לאיזה קיר הייתה ההתנגדות התרמית הנמוכה ביותר בהשוואה?","options":["בטון מבודד","קיר ״ברנוביץ׳״ (7 ס״מ איטונג + 18 ס״מ בטון)","בלוק בטון עם חיפוי אבן","בנייה קלה"],"answer":1,"explanation":"סדר עולה: ברנוביץ׳, בלוק עם טיח תרמי, בטון מבודד, בלוק עם חיפוי אבן, בנייה קלה."},{"id":"q054","topic":"חומרי בנייה והשפעתם","source":"הרצאה 5 שקף 10","question":"באיזו שיטה משקללים גם אנרגיה אגורה וגם ביצועים תרמיים לאורך חיי המבנה?","options":["ניתוח CFD","ניתוח מניפת צל","LCA – ניתוח מחזור חיים","דירוג לפי ת״י 5282"],"answer":2,"explanation":"Life Cycle Assessment."},{"id":"q055","topic":"חומרי בנייה והשפעתם","source":"הרצאה 5 שקף 12","question":"כמה CO₂ נפלט בערך בייצור טון צמנט, לפי השקפים?","options":["כמעט אפס","כטון CO₂","כ-10 טון","כ-100 ק״ג"],"answer":1,"explanation":"שקף 12: 1 ton cement = 1 ton CO₂, והייצור נעשה ב-1450°C."},{"id":"q056","topic":"חומרי בנייה והשפעתם","source":"הרצאה 5 שקף 12","question":"באיזו טמפרטורה מייצרים צמנט?","options":["כ-2500°C","כ-450°C","כ-1450°C","כ-900°C"],"answer":2,"explanation":"שקף 12."},{"id":"q057","topic":"חומרי בנייה והשפעתם","source":"הרצאה 5 שקפים 18–19","question":"אילו חומרי פסולת משמשים כתחליפי צמנט?","options":["קש וקנבוס","זכוכית ואלומיניום","אפר פחם (fly ash) וסיגים (slag)","פוליסטירן ממוחזר"],"answer":2,"explanation":"שקפים 18–19: שימוש בפסולת להפקת חומרי בנייה."},{"id":"q058","topic":"חומרי בנייה והשפעתם","source":"הרצאה 5 שקף 20","question":"לפי נתוני ICE, מהי האנרגיה האגורה בפלדה חדשה לעומת פלדה ממוחזרת?","options":["1.11 לעומת 0.67 MJ/kg","אין הבדל","9.5 לעומת 35.3 MJ/kg","35.3 לעומת 9.5 MJ/kg"],"answer":3,"explanation":"מיחזור פלדה חוסך כ-73% מהאנרגיה."},{"id":"q059","topic":"חומרי בנייה והשפעתם","source":"הרצאה 5 שקף 21","question":"לפי אנרגיה אגורה למטר מעוקב, איזה חומר הוא העתיר ביותר?","options":["פלדה (כ-273,180)","זכוכית (כ-46,766)","אלומיניום (כ-570,420 MJ/m³)","בטון (כ-2,852)"],"answer":2,"explanation":"מהנמוך לגבוה: בלוקי בטון 1,216, איטונג 1,536, אבן 1,890, פוליסטירן 2,710, בטון 2,852, זכוכית, פלדה, אלומיניום."},{"id":"q060","topic":"חומרי בנייה והשפעתם","source":"הרצאה 5 שקפים 20–21","question":"לפוליסטירן יש אנרגיה אגורה גבוהה לכל ק״ג (45 MJ/kg), אבל לכל מ״ק היא נמוכה יחסית. למה?","options":["כי הוא מבודד","כי הצפיפות שלו נמוכה מאוד (כ-30 ק״ג/מ״ק)","כי הוא ממוחזר","כי הוא לא פולט CO₂"],"answer":1,"explanation":"45 MJ/kg × 30 kg/m³ ≈ 1,350, כלומר באותו סדר גודל של חומרים כבדים."},{"id":"q061","topic":"חומרי בנייה והשפעתם","source":"הרצאה 5 שקף 24","question":"לאיזה חומר מליטה יש את האנרגיה האגורה הנמוכה ביותר?","options":["צמנט (4.5–5.5 MJ/kg)","חרסית לא קלויה (0.083 MJ/kg)","סיד (5.3 MJ/kg)","לכולם אותה אנרגיה"],"answer":1,"explanation":"שקף 24."},{"id":"q062","topic":"חומרי בנייה והשפעתם","source":"הרצאה 5 שקף 27","question":"מה גודל הגרגר של חרסית (clay)?","options":["קטן מ-2 מיקרון","בין 2 ל-63 מיקרון","גדול מ-63 מיקרון","גדול מ-2 מ״מ"],"answer":0,"explanation":"חרסית \u003c 2 µm, טין (silt) בין 2 ל-63 µm, חול > 63 µm."},{"id":"q063","topic":"חומרי בנייה והשפעתם","source":"הרצאה 5 שקף 28","question":"איזה רכיב באדמה תורם בעיקר לחוזק בלחיצה?","options":["חומר אורגני","טין","חול","חרסית"],"answer":3,"explanation":"חרסית: חוזק בלחיצה. חול: מפחית התכווצות. טין: פלסטיות והידבקות."},{"id":"q064","topic":"חומרי בנייה והשפעתם","source":"הרצאה 5 שקף 28","question":"לאיזו שיטה מתאים סוג אדמה sandy loam?","options":["לא מתאים בלי תוספים","לבני אדובי","רק לטיח","בלוקים דחוסים ואדמה נגוחה (rammed earth)"],"answer":3,"explanation":"sandy clay מתאים לאדובי. silty clay ו-clay לא מתאימים בלי תוספים."},{"id":"q065","topic":"חומרי בנייה והשפעתם","source":"הרצאה 5 שקף 26","question":"איזה חלק מאוכלוסיית העולם עדיין גר בבתי ״בוץ״, לפי השקפים?","options":["כ-40%","כ-5%","כ-15%","כ-70%"],"answer":0,"explanation":"שקף 26."},{"id":"q066","topic":"חומרי בנייה והשפעתם","source":"הרצאה 5 שקף 44","question":"מה המגבלה העיקרית של בנייה באדמה, ואיך מתמודדים איתה?","options":["גשמים: מתמודדים עם טיח, גגות וניקוז","שריפות: מתמודדים עם חומרים מעכבי בעירה","רעידות אדמה: מתמודדים עם פלדה","עובש: מתמודדים עם מזגנים"],"answer":0,"explanation":"שקף 44."},{"id":"q067","topic":"חומרי בנייה והשפעתם","source":"הרצאה 5 שקף 57","question":"איזו אבן אפשרה את מפתחי הקשתות הגדולים ביותר במבנים הנבטיים (מעל 3 מ׳ באום אל-ג׳מאל)?","options":["בזלת","כולן אפשרו מפתחים זהים","אבן גיר","אבן חול"],"answer":0,"explanation":"בזלת חזקה מאוד בלחיצה. אבן גיר (עבדת, ממשית) אפשרה 0.7–1.2 מ׳, ואבן חול (פטרה) 0.7–0.8 מ׳."},{"id":"q068","topic":"חומרי בנייה והשפעתם","source":"הרצאה 5 שקף 68","question":"מה הראה הניסוי עם המפקריט לגבי לחות?","options":["משרעת לחות חיצונית של 70% ירדה לכ-5% בפנים","המפקריט מעלה את הלחות בפנים","אין השפעה על לחות","רק השפעה על טמפרטורה"],"answer":0,"explanation":"שקף 68: טמפרטורה – 16°C בחוץ לעומת 4°C בפנים. לחות – 70% בחוץ לעומת 5% בפנים."},{"id":"q069","topic":"חומרי בנייה והשפעתם","source":"הרצאה 5 שקף 67","question":"ממה עשוי המפקריט?","options":["נייר ממוחזר","צמר כבשים","מליבות (shives) של צמח הקנבוס עם חומר מליטה, בדרך כלל על בסיס סיד","קש דחוס בבאלות"],"answer":2,"explanation":"שקפים 67–74: shives, ותערובות על בסיס סיד, צמנט ופוצולנים."},{"id":"q070","topic":"חומרי בנייה והשפעתם","source":"הרצאה 5 שקף 84","question":"מאיזה חומר ממוחזר מייצרים בידוד צלולוזי?","options":["פלסטיק","נייר","צמיגים","זכוכית"],"answer":1,"explanation":"שקף 84."},{"id":"q071","topic":"חומרי בנייה והשפעתם","source":"הרצאה 5 שקף 89","question":"מהי ההגדרה של פיתוח בר-קיימא בדו״ח ברונדטלנד?","options":["עצירת הבנייה החדשה","פיתוח שמבוסס רק על אנרגיה מתחדשת","שימוש רק בחומרים מקומיים","פיתוח שעונה על צורכי ההווה בלי לסכן את יכולתם של הדורות הבאים לספק את צורכיהם"],"answer":3,"explanation":"דו״ח ״עתידנו המשותף״."},{"id":"q072","topic":"חומרי בנייה והשפעתם","source":"הרצאה 5 שקף 22","question":"מה פירוש העיקרון ״מעריסה לעריסה״ (cradle to cradle) בחומרי בנייה?","options":["בנייה רק לדור אחד","שימוש חוזר בחומרים כדי לנצל אנרגיה שכבר הושקעה בהם","ייצור חומרים חדשים מחומרי גלם בתוליים","הטמנת חומרים בסוף חייהם"],"answer":1,"explanation":"שקף 22."},{"id":"q073","topic":"תכנון ביו-אקלימי","source":"הרצאה 6 שקף 7","question":"מה קורה ליחס בין שטח הפנים לנפח (S/V) כשמפרקים מעטפת אחת גדולה לכמה צורות קטנות?","options":["היחס קטן","היחס גדל","היחס מתאפס","היחס לא משתנה"],"answer":1,"explanation":"בשקף: קובייה אחת 0.50 לעומת קוביות מפוזרות 1.0. צורה קומפקטית חוסכת באנרגיה."},{"id":"q074","topic":"תכנון ביו-אקלימי","source":"הרצאה 6 שקף 7","question":"לאיזו צורה מהשקף יש את יחס S/V הנמוך ביותר?","options":["קובייה, 0.50","חצי כדור (כיפה), 0.25","צורה מפוצלת, 0.70","לוח שטוח, 0.60"],"answer":1,"explanation":"לכיפה יחס S/V נמוך במיוחד, אבל ביחס לשטח הרצפה פני השטח החשופים גדולים (2.00)."},{"id":"q075","topic":"תכנון ביו-אקלימי","source":"הרצאה 6 שקף 9","question":"ביולי (קיץ), איזה חלק מהמעטפת מקבל את הקרינה היומית הגבוהה ביותר?","options":["הגג (7.67 קוט״ש/מ״ר/יום)","הקיר הדרומי","הקיר הצפוני","הקירות המזרחי והמערבי"],"answer":0,"explanation":"קיץ: גג 7.67, מזרח ומערב 5.07, דרום 2.62, צפון 2.48."},{"id":"q076","topic":"תכנון ביו-אקלימי","source":"הרצאה 6 שקף 9","question":"בינואר (חורף), איזה משטח מקבל את הקרינה היומית הגבוהה ביותר?","options":["הגג (3.33)","הקיר הצפוני (1.08)","הקיר הדרומי (4.63)","הקיר המזרחי (2.54)"],"answer":2,"explanation":"בחורף השמש נמוכה ונעה מכיוון דרום, ולכן הקיר הדרומי מקבל יותר קרינה אפילו מהגג."},{"id":"q077","topic":"תכנון ביו-אקלימי","source":"הרצאה 6 שקף 60","question":"למה בקיץ הקיר הדרומי כמעט לא מקבל קרינת שמש?","options":["כי הקיר הדרומי תמיד מוצל","כי בקיץ השמש עוברת במסלול גבוה בשמים","כי בקיץ יש יותר עננים","כי השמש בקיץ זורחת בדרום"],"answer":1,"explanation":"בקיץ רוב הקרינה מגיעה מהגג, ממזרח בבוקר וממערב אחר הצהריים."},{"id":"q078","topic":"תכנון ביו-אקלימי","source":"הרצאה 6 שקף 60","question":"מה ההמלצה לתפעול חלונות בקיץ?","options":["לפתוח רק חלונות צפוניים ביום","להשאיר הכול סגור כל הזמן","ביום: להגיף תריסים ולסגור חלונות. בלילה: לפתוח הכול לאוורור","ביום: לפתוח הכול. בלילה: לסגור הכול"],"answer":2,"explanation":"ביום מונעים כניסת שמש ואוויר חם, ובלילה מאווררים כדי לפלוט חום."},{"id":"q079","topic":"תכנון ביו-אקלימי","source":"הרצאה 6 שקף 59","question":"מה ההמלצה לתפעול חלונות בחורף במהלך היום?","options":["לפתוח הכול","לסגור תריסים ולפתוח חלונות","לסגור הכול","לפתוח תריסים (בעיקר בדרום) ולסגור את החלונות"],"answer":3,"explanation":"נותנים לשמש להיכנס ולחמם, ומונעים מהחום שהצטבר לברוח."},{"id":"q080","topic":"תכנון ביו-אקלימי","source":"הרצאה 6 שקף 58","question":"לפי השקף, באיזו דרך עובר חום בעיקר דרך הזגוגיות?","options":["אידוי","הסעה","הולכה","קרינה"],"answer":3,"explanation":"הולכה דרך החומר, הסעה דרך פתחים, וקרינה בעיקר דרך זגוגיות."},{"id":"q081","topic":"תכנון ביו-אקלימי","source":"הרצאה 6 שקפים 32–33","question":"מה המסר בשקפים על בניין 41 באוניברסיטת בן-גוריון?","options":["קירות מסך חוסכים אנרגיה","חזיתות זכוכית מתאימות לאקלים מדברי","זכוכית איננה חומר הצללה","זכוכית כהה מחליפה הצללה"],"answer":2,"explanation":"הכותרת בשקפים: ״זכוכית איננה חומר הצללה!״."},{"id":"q082","topic":"תכנון ביו-אקלימי","source":"הרצאה 6 שקף 17","question":"למה גג מעוגל (קמרון) יכול להיות יתרון בקיץ, לפי השקף?","options":["הוא מונע זרימת אוויר","הוא עשוי חומר מבודד","שטחו גדול בכ-57% משטח גג שטוח, ולכן פינוי החום בהסעה יעיל יותר","הוא קולט פחות קרינה"],"answer":2,"explanation":"בזוויות שמש גבוהות שטף הקרינה דומה, אבל השטח הגדול מגביר את פינוי החום. בנוסף, האוויר החם מתרכז מעל גובה הראש."},{"id":"q083","topic":"תכנון ביו-אקלימי","source":"הרצאה 6 שקף 17","question":"למה קמרון דורש פחות אנרגיה אגורה מתקרת בטון מזוין שטוחה?","options":["הוא עשוי חומר ממוחזר","הוא נושא בעיקר בלחיצה, ולכן צריך פחות פלדה","הוא דק יותר","אין בו בטון"],"answer":1,"explanation":"תקרה שטוחה נושאת בכפיפה וצריכה פלדה לחוזק במתיחה. פלדה היא חומר עתיר אנרגיה."},{"id":"q084","topic":"תכנון ביו-אקלימי","source":"הרצאה 6 שקף 21","question":"מה היתרון של גג מוצל שמאפשר זרימת אוויר בין הגג להצללה (כמו ביטבתה)?","options":["הוא מונע קרינה ישירה על הגג, והאוויר הזורם מפנה את החום שהצטבר מתחת להצללה","הוא מגביר את הקרינה בחורף","הוא מונע גשם","הוא מגדיל את השטח לפאנלים"],"answer":0,"explanation":"שקף 21."},{"id":"q085","topic":"תכנון ביו-אקלימי","source":"הרצאה 6 שקפים 49–50","question":"למה הצד הצפוני ב-Jacobs House II מחופה באדמה?","options":["כדי לקלוט קרינת שמש","כדי לאפשר תאורה טבעית","מסיבות אסתטיות בלבד","כדי למנוע בריחת חום ולהגן מפני הרוחות"],"answer":3,"explanation":"הצד הדרומי פתוח לחימום סולארי ולתאורה טבעית, והצד הצפוני מוגן באדמה."},{"id":"q086","topic":"תכנון ביו-אקלימי","source":"הרצאה 6 שקף 13","question":"לפי גרפי Tsol-air ב-21 במרץ, מתי מגיעה טמפרטורת המשטח של קיר מזרחי לשיא?","options":["אחר הצהריים (כ-15:00)","בבוקר (כ-9:00)","בלילה","בצהריים"],"answer":1,"explanation":"קיר מזרחי מגיע לשיא בבוקר, קיר מערבי בסביבות 15:00, וקיר צפוני כמעט לא מתחמם מעל טמפרטורת האוויר."},{"id":"q087","topic":"תכנון ביו-אקלימי","source":"הרצאה 6 שקף 13","question":"איך מעריכים את h0, מקדם מעבר החום מהמשטח, לפי מהירות הרוח V?","options":["h0 = 1.8 + 3.8V","h0 = 3.8 + 1.8V","h0 = 0.17·V","h0 = 1/V"],"answer":1,"explanation":"שקף 13."},{"id":"q088","topic":"תכנון ביו-אקלימי","source":"הרצאה 6 שקף 23","question":"מה התפקיד האקלימי של חללי ביניים וחללי מעבר (כמו בעכו העתיקה ובטוניס)?","options":["למנוע אוורור","לחסוך בחומרי בנייה","להגדיל את חשיפת המעטפת לשמש","להגן על מעטפת הבניין (הצללה ומיתון התנאים)"],"answer":3,"explanation":"שקפים 23–26: הגנה אקלימית על המעטפת באמצעות חללי ביניים."},{"id":"q089","topic":"תכנון ביו-אקלימי","source":"הרצאה 6 שקפים 28–31","question":"מה מייצגים מגדלי הזכוכית בניו יורק ובתל אביב בהרצאה?","options":["שימוש נכון בהצללות","דוגמה לתכנון ביו-אקלימי","התנערות מהגנה אקלימית והסתמכות מלאה על מערכות מכניות","בנייה באדמה"],"answer":2,"explanation":"שקפים 28–31."},{"id":"q090","topic":"ת״י 5281","source":"הרצאה 7 שקף 3","question":"מתי הושק לראשונה ת״י 5281?","options":["2005","2022","2016","2011"],"answer":0,"explanation":"2005 – השקה (מגורים ומשרדים חדשים). 2011 – גרסה מורחבת. 2016 – גרסה חדשה. 2022 ו-2024 – הפך למחייב."},{"id":"q091","topic":"ת״י 5281","source":"הרצאה 7 שקף 3","question":"לפי השקף, ממתי ת״י 5281 מחייב בבניינים מעל 4 קומות?","options":["יוני 2016","מרץ 2022","יולי 2011","מרץ 2024"],"answer":3,"explanation":"במרץ 2022 התקן הפך למחייב מעל 8 קומות, ובמרץ 2024 מעל 4 קומות."},{"id":"q092","topic":"ת״י 5281","source":"הרצאה 7 שקף 5","question":"איזה מהבאים אינו פרק בת״י 5281?","options":["אקוסטיקה","תחבורה","פסולת","ניהול אתר הבנייה"],"answer":0,"explanation":"הפרקים: אנרגיה, קרקע, מים, חומרים, בריאות ורווחה, פסולת, תחבורה, ניהול אתר, חדשנות ותפעול. אקוסטיקה היא חלק מפרק בריאות ורווחה."},{"id":"q093","topic":"ת״י 5281","source":"הרצאה 7 שקף 15","question":"מהו הניקוד המרבי בפרק האנרגיה בבנייני מגורים?","options":["100","38 (24 ביצועים + 14 מערכות)","14","24"],"answer":1,"explanation":"שקף 15: 1.1 ביצועים 24, 1.2 מערכות 14, סה״כ 38."},{"id":"q094","topic":"ת״י 5281","source":"הרצאה 7 שקף 15","question":"בבנייני מגורים, לאיזה פרק (מלבד אנרגיה) יש את הניקוד הגבוה ביותר?","options":["קרקע (17)","חומרים (8)","מים (13)","בריאות ורווחה (13)"],"answer":0,"explanation":"קרקע 17, מים 13, בריאות ורווחה 13, חומרים 8, פסולת 3, תחבורה 4, ניהול אתר 4."},{"id":"q095","topic":"ת״י 5281","source":"הרצאה 7 שקף 12","question":"מהו הניקוד המינימלי לבניין ירוק עם כוכב אחד, בבנייה חדשה?","options":["40","55","50","65"],"answer":1,"explanation":"בנייה חדשה: 55, 65, 75, 83, 90. שיפוץ ועבודות פנים: 40, 50, 60, 68, 75."},{"id":"q096","topic":"ת״י 5281","source":"הרצאה 7 שקף 12","question":"בניין חדש קיבל 84 נקודות ועמד בכל תנאי הסף. מה הדירוג?","options":["שני כוכבים","חמישה כוכבים","ארבעה כוכבים","שלושה כוכבים"],"answer":2,"explanation":"83 ומעלה זה ארבעה כוכבים, וחמישה כוכבים מתחילים ב-90."},{"id":"q097","topic":"ת״י 5281","source":"הרצאה 7 שקף 8","question":"מהו ״תנאי סף״?","options":["דרישה שחובה למלא כדי לעמוד בתקן, למעט במקרה של שיפוץ","דרישה שנותנת ניקוד בונוס","דרישה וולונטרית","הניקוד המינימלי לכוכב אחד"],"answer":0,"explanation":"הגדרה 3.2. דרישה שאינה חובה מזכה בניקוד, אבל אינה נדרשת כדי לעמוד בתקן."},{"id":"q098","topic":"ת״י 5281","source":"הרצאה 7 שקף 9","question":"מה נחשב ״שיפוץ נרחב״?","options":["חידוש של 20% מהשטחים","עבודות שמחדשות לפחות 50% מהשטחים בבניין קיים","כל שיפוץ שדורש היתר","רק שינוי במעטפת"],"answer":1,"explanation":"הגדרה 3.4."},{"id":"q099","topic":"ת״י 5281","source":"הרצאה 7 שקף 11","question":"מה מאפיין את שלב א בהערכת הבניין?","options":["הערכה אופציונלית של האסטרטגיה","הערכה של תכנון הבניין, לרוב לפני תחילת הבנייה, שמסתיימת בדירוג זמני","ביקורת אחרי 5 שנים","הערכה של הבניין הגמור עם דירוג סופי"],"answer":1,"explanation":"שלב מקדמי (אופציונלי): אסטרטגיה. שלב א: תכנון, דירוג זמני. שלב ב: הבניין הגמור, דירוג סופי."},{"id":"q100","topic":"ת״י 5281","source":"הרצאה 7 שקף 11","question":"איזה שלב בהערכת הבניין הוא אופציונלי?","options":["אף שלב","שלב א","השלב המקדמי (הערכת האסטרטגיה)","שלב ב"],"answer":2,"explanation":"השלב המקדמי נעשה בדרך כלל לפני קבלת היתר הבנייה."},{"id":"q101","topic":"ת״י 5281","source":"הרצאה 7 שקף 17","question":"אילו ראיות נדרשות בשלב ב של מאפיין?","options":["סימולציית אנרגיה חדשה","אין ראיות בשלב ב","תוכניות ומפרטים ראשוניים","הוכחה שהביצוע תואם את מה שתוכנן בשלב א, למשל מכתב הצהרה מהקבלן"],"answer":3,"explanation":"שקף 17."},{"id":"q102","topic":"ת״י 5281","source":"הרצאה 7 שקף 20","question":"מהי המטרה של תכנון ביו-אקלימי?","options":["להגדיל את שטחי הזכוכית","להתקין מערכות מיזוג יעילות","לעמוד בתקן 1045 בלבד","לספק נוחות תרמית למשתמשים תוך שימוש באסטרטגיות פסיביות וחיסכון באנרגיה"],"answer":3,"explanation":"נוחות תרמית לפי ISO 7730: מצב נפשי שמבטא שביעות רצון מהסביבה התרמית."},{"id":"q103","topic":"ת״י 5281","source":"הרצאה 7 שקף 27","question":"מהי נוסחת SP במאפיין 1.1.1 באזור אקלים ג?","options":["SP = Sc/S × 100","SP = (0.5·Sh + 0.5·Sc)/S × 100","SP = Sh/S × 100","SP = (0.6·Sh + 0.4·Sc)/S × 100"],"answer":3,"explanation":"א ו-ב: 0.5/0.5. ג: 0.6 לחימום ו-0.4 לקירור. ד (או בלי צורך בחימום): רק Sc/S."},{"id":"q104","topic":"ת״י 5281","source":"הרצאה 7 שקף 33","question":"כמה נקודות מקבל בניין עם SP של 65% במאפיין 1.1.1?","options":["4","2","1","3"],"answer":3,"explanation":"מדרג: 20% → 1, 40% → 2, 60% → 3, 80% → 4."},{"id":"q105","topic":"ת״י 5281","source":"הרצאה 7 שקף 39","question":"לאיזה תאריך ובאילו שעות עושים את בדיקת ההצללות במאפיין 1.1.2?","options":["21 במרץ, בין 10:00 ל-14:00","21 בדצמבר, כל היום","21 בדצמבר, בין 09:00 ל-15:00","21 ביוני, בין 09:00 ל-15:00"],"answer":2,"explanation":"מניפת הצל של 21 בדצמבר, היום הקצר בשנה."},{"id":"q106","topic":"ת״י 5281","source":"הרצאה 7 שקף 39","question":"לפי קריטריון חשיפת גגות, מה אסור לבניין המתוכנן לעשות?","options":["להצל על 30% מהשטחים הפתוחים","להפחית את זמן החשיפה לשמש של 50% משטח כל גג סמוך אל מתחת ל-4 שעות (09:00–15:00)","להפחית חשיפה של חזיתות ב-20%","להצל על גג כלשהו"],"answer":1,"explanation":"אם הגגות כבר לא עומדים בזה במצב הקיים, אסור להפחית את החשיפה ביותר מ-20%."},{"id":"q107","topic":"ת״י 5281","source":"הרצאה 7 שקף 45","question":"בקריטריון חשיפת שטחים פתוחים, איזה חלק מהשטחים הפתוחים צריך להישאר חשוף לשמש?","options":["100%","לפחות 20%","לפחות 50%","לפחות 30%"],"answer":3,"explanation":"הקריטריון שווה 0.5 נקודה."},{"id":"q108","topic":"ת״י 5281","source":"הרצאה 7 שקף 48","question":"עבור אילו בניינים נדרש ניתוח משטר רוחות במאפיין 1.1.3?","options":["רק בניינים באזור ד","אורך מעל 90 מ׳ וגובה מעל 15 מ׳; גובה מעל 45 מ׳ ליד הים או בגובה רב; או גובה מעל 60 מ׳ בשאר האזורים","רק מגדלים מעל 100 מ׳","כל בניין מעל 4 קומות"],"answer":1,"explanation":"גובה מעל 45 מ׳ רלוונטי עד 500 מ׳ מהים, או כשמפלס הכניסה גבוה מ-200 מ׳ מעל פני הים. הניתוח נעשה ב-CFD או במנהרת רוח."},{"id":"q109","topic":"ת״י 5281","source":"הרצאה 7 שקף 53","question":"מהו הניקוד המרבי במאפיין 1.1.4 (דירוג אנרגטי לפי ת״י 5282)?","options":["11.5","18.5","24","15"],"answer":1,"explanation":"שקף 19: 1.1.1 = 4.5, 1.1.2 = 2, 1.1.3 = 2, 1.1.4 = 18.5, 1.1.5 = 1."},{"id":"q110","topic":"ת״י 5281","source":"הרצאה 7 שקף 53","question":"כמה נקודות מקבלים על עמידה בת״י 1045 חלק 1 במאפיין 1.1.4, ומה מעמדה?","options":["8 נקודות, תנאי סף","0.5 נקודה, תנאי סף","אין ניקוד","0.5 נקודה, בונוס"],"answer":1,"explanation":"שקף 53."},{"id":"q111","topic":"ת״י 5281","source":"הרצאה 7 שקף 55","question":"איזה דירוג אנרגטי לפי ת״י 5282 הוא תנאי הסף במאפיין 1.1.4, וכמה נקודות הוא נותן?","options":["דרגה E, 0 נקודות","דרגה B, 10 נקודות","דרגה C, 8 נקודות","דרגה A, 12 נקודות"],"answer":2,"explanation":"C → 8 (תנאי סף), B → 10, A → 12, A+ → 15."},{"id":"q112","topic":"ת״י 5281","source":"הרצאה 7 שקף 56","question":"מה השם של דרגה A בסולם הדירוג האנרגטי?","options":["יהלום","כסף","פלטינה","זהב"],"answer":2,"explanation":"A+ יהלום, A פלטינה, B זהב, C כסף, D ארד, E דרגת בסיס, F לא עומד בבסיס."},{"id":"q113","topic":"ת״י 5281","source":"הרצאה 7 שקף 57","question":"מה נדרש מ״בניין פסיבי משופר״ באזורים א, ב ו-ג, וכמה נקודות הוא מקבל?","options":["חיסכון של 30%, 10 נקודות","דרגה A+, 18.5 נקודות","חיסכון של 50%, 15 נקודות","חיסכון של 60% באמצעים פסיביים לעומת בניין הייחוס, 18 נקודות"],"answer":3,"explanation":"באזור ד נדרש חיסכון של 50%. הבניין צריך לכלול לפחות מערכת חימום פסיבי אחת (לא רלוונטי לאזור ד) ומערכת קירור פסיבי אחת."},{"id":"q114","topic":"ת״י 5281","source":"הרצאה 7 שקף 58","question":"מה דורש מאפיין 1.1.5 (ייבוש כביסה)?","options":["חיבור למערכת סולארית","מייבש כביסה בדירוג A","חלל חיצוני בטוח ומוסתר, ששטחו האפקטיבי לתליית כביסה 1.70 מ״ר לפחות","חדר כביסה משותף"],"answer":2,"explanation":"1 נקודה, בלי תנאי סף."},{"id":"q115","topic":"ת״י 5281","source":"הרצאה 7 שקף 63","question":"במאפיין 1.2.1, מה נדרש בגישה המרשמית לקבלת 2 נקודות?","options":["חיישני נוכחות בכל השטחים","נצילות של 70% לפחות ב-80% מגופי התאורה, ויעילות של 60 לומן לוואט לפחות ב-80% מהנורות","10 וואט למ״ר","נורות LED בלבד"],"answer":1,"explanation":"שיפור של 15% לפחות ביחס לקריטריונים האלה נותן 3 נקודות."},{"id":"q116","topic":"ת״י 5281","source":"הרצאה 7 שקף 66","question":"במאפיין 1.2.1 בגישה התפקודית, מהי העוצמה האנרגטית של התאורה בנתון הייחוס?","options":["300 לוקס","10 וואט למ״ר","5 וואט למ״ר","60 לומן לוואט"],"answer":1,"explanation":"מקבלים ניקוד לפי ההחמרה: 10% → 2 נקודות, 20% → 3 נקודות."},{"id":"q117","topic":"ת״י 5281","source":"הרצאה 7 שקף 69","question":"אילו מערכות לחימום מים מוכרות במאפיין 1.2.2?","options":["כל מערכת עם טיימר","דודי חשמל בלבד","דודי גז","מערכות תרמו-סולאריות, משאבות חום עם COP ≥ 3, ומערכות שמבוססות על חום שיורי"],"answer":3,"explanation":"שקף 69."},{"id":"q118","topic":"ת״י 5281","source":"הרצאה 7 שקף 70","question":"בבניין מגורים, כמה קומות שלמות צריכות להשתמש במערכת חימום מים מוכרת כדי לקבל את הניקוד המרבי במאפיין 1.2.2?","options":["2 קומות","4 קומות","6 קומות","8 קומות"],"answer":3,"explanation":"2 קומות → 1, 4 → 2, 6 → 3, 8 → 4 נקודות."},{"id":"q119","topic":"ת״י 5281","source":"הרצאה 7 שקף 75","question":"מתי מאפיין 1.2.4 (אקלום) רלוונטי בבנייני מגורים?","options":["רק כשיש מיזוג מרכזי","רק באזור ד","תמיד","כשהיזם מספק מערכות מיזוג אוויר ל-80% מיחידות הדיור לפחות"],"answer":3,"explanation":"שקף 75."},{"id":"q120","topic":"ת״י 5281","source":"הרצאה 7 שקף 76","question":"במאפיין 1.2.4, כמה נקודות מקבלים על דרגה A ליחידות הדיור?","options":["6","8","7","1.5"],"answer":1,"explanation":"C → 6, B → 7, A → 8 ליחידות הדיור. בשטחים המשותפים: 0.5, 1 ו-1.5."},{"id":"q121","topic":"ת״י 5281","source":"הרצאה 7 שקף 79","question":"מה המטרה של מאפיין 1.2.5 (אגירת חום, קור או חשמל)?","options":["להקטין את נפח המים החמים","לאגור חשמל בשעות השפל לשימוש בשעות השיא","להגדיל את המסה התרמית","לאגור מי גשמים"],"answer":1,"explanation":"15% חיסכון → 0.5 נקודה. 30% → 1.5 נקודות."},{"id":"q122","topic":"ת״י 5281","source":"הרצאה 7 שקף 82","question":"במאפיין 1.2.7 (מעליות), על מה ניתן ניקוד נוסף של 0.5 נקודה?","options":["מעלית אחת לכל 20 דירות","מעליות בדרגה B","מערכת להשבת אנרגיה (טעינת מצברים או החזרה לרשת)","מעלית שבת"],"answer":2,"explanation":"דרגה B → 1, דרגה A → 2 (לפי ת״י 4707 חלק 1), ועוד 0.5 על השבת אנרגיה."},{"id":"q123","topic":"ת״י 5281","source":"הרצאה 7 שקף 60","question":"מהו הניקוד המרבי במאפיין 1.2.4 (אקלום – קירור וחימום)?","options":["6.5","4","5.5","11.5"],"answer":3,"explanation":"1.2.1 = 6.5, 1.2.2 = 5, 1.2.3 = 4, 1.2.4 = 11.5, 1.2.5 = 1.5, 1.2.6 = 5.5, 1.2.7 = 2.5."},{"id":"q124","topic":"ת״י 5281","source":"הרצאה 7 שקף 6","question":"באיזה פרק של ת״י 5281 נמצאים הנושאים ״אי החום העירוני״ ו״צפיפות הבנייה והפיתוח״?","options":["קרקע","בריאות ורווחה","אנרגיה","חומרים"],"answer":0,"explanation":"שקף 6."},{"id":"q125","topic":"ת״י 5281","source":"הרצאה 7 שקף 6","question":"באיזה פרק נמצא הנושא ״הפרדה במקור״?","options":["פסולת","מים","ניהול","חומרים"],"answer":0,"explanation":"פרק 6 – פסולת: ניהול הפסולת הביתית והפרדה במקור."}]}</script>
+
+<script type="module">
+// ==ENGINE START==
+// calc_engine.js — מנוע חישוב ומחולל תרגילים לבוחן בבנייה ירוקה
+// מבוסס על: ת״י 1045 חלק 1 (2019 + גיליון תיקון 1, 2021), שקפי הרצאות 4–7 (ד״ר רותם חייק)
+// אפשר להריץ בדפדפן (ES module) ובנוד. אין תלויות חיצוניות.
+
+// ───────────────────────── הגדרות שתלויות בתשובת המרצה ─────────────────────────
+export const CONFIG = {
+  // איזו גרסה של טבלה 1: '2019' = כמו בשקף 22 בהרצאה 4 ובדוגמאות הפתורות, '2021' = לפי גיליון תיקון 1
+  table1Version: '2019',
+  // דרישה למסה שבין שורות הטבלה: 'interpolate' = ביון ליניארי לפי הערה (ב) בתקן,
+  // 'step' = השורה של המסה הנמוכה יותר (כך יצא בדוגמת הבידוד הפנימי בהרצאה 4: מסה 295 → 0.90)
+  requirementMethod: 'interpolate',
+  // התנגדות פנית (1/hin + 1/hout): 'lecture' = 0.17 לכל אלמנט מעטפת, כמו בכל הדוגמאות הפתורות;
+  // 'tableB2' = לפי טבלה ב-2 כפי שסומנה בשקף 21 (קיר 0.17, רצפה 0.14, תקרה 0.21)
+  surfaceMode: 'lecture',
+};
+
+export const ZONES = ['א', 'ב', 'ג', 'ד'];
+
+// ───────────────────────── נתונים: טבלה 1 (בנייה רגילה) ─────────────────────────
+// כל רשומה: masses (ק״ג למ״ר, בסדר יורד) ו-values לפי אזור.
+const COMMON = {
+  exteriorWall: { name: 'קיר חוץ', masses: [300, 200, 150, 100],
+    values: { 'א': [0.60, 0.80, 1.00, 1.25], 'ב': [0.70, 0.90, 1.10, 1.50], 'ג': [0.80, 1.00, 1.20, 1.50], 'ד': [0.90, 1.00, 1.20, 1.50] } },
+  separationWall: { name: 'קיר הפרדה', masses: [200, 100, 50],
+    values: { 'א': [0.45, 0.60, 1.25], 'ב': [0.55, 0.80, 1.25], 'ג': [0.75, 1.00, 1.25], 'ד': [0.60, 1.00, 1.50] } },
+  topCeiling: { name: 'תקרה עליונה', masses: null, values: { 'א': 1.50, 'ב': 1.50, 'ג': 1.50, 'ד': 1.50 } },
+  ceilingUnderRoof: { name: 'תקרה מתחת לחללי גג', masses: null, values: { 'א': 1.25, 'ב': 1.35, 'ג': 1.35, 'ד': 1.65 } },
+};
+
+export const TABLE1 = {
+  '2019': {
+    ...COMMON,
+    floorOverOpen: { name: 'רצפה מעל חללים פתוחים', masses: [200, 100],
+      values: { 'א': [0.60, 1.25], 'ב': [0.75, 1.25], 'ג': [1.05, 1.25], 'ד': [1.00, 1.50] } },
+    floorOverClosed: { name: 'רצפה מעל חללים סגורים שאינם מחוממים או מקוררים', masses: [200, 100],
+      values: { 'א': [0.45, 1.00], 'ב': [0.50, 1.00], 'ג': [0.80, 1.00], 'ד': [0.50, 1.00] } },
+  },
+  '2021': {
+    ...COMMON,
+    separationCeiling: { name: 'תקרת הפרדה', masses: [200, 100],
+      values: { 'א': [0.50, 0.65], 'ב': [0.60, 0.85], 'ג': [0.80, 1.05], 'ד': [0.80, 1.30] } },
+    floorOverOpen: { name: 'רצפה מעל חללים פתוחים', masses: [200, 100],
+      values: { 'א': [0.60, 1.25], 'ב': [0.75, 1.25], 'ג': [1.05, 1.40], 'ד': [1.00, 1.50] } },
+    separationFloor: { name: 'רצפת הפרדה', masses: [200, 100],
+      values: { 'א': [0.60, 0.80], 'ב': [0.75, 1.05], 'ג': [1.00, 1.30], 'ד': [0.70, 1.10] } },
+  },
+};
+// כדי שתרגיל "רצפה מעל חלל סגור לא מחומם" יעבוד גם בגרסת 2021 (שם זה נקרא רצפת הפרדה)
+TABLE1['2021'].floorOverClosed = { ...TABLE1['2021'].separationFloor, name: 'רצפת הפרדה (מעל חלל סגור לא מחומם)' };
+
+// טבלה 3 – בנייה קלה (גיליון תיקון 2021). המפתח 'אג' משמש לאזורים א ו-ג.
+export const TABLE3_LIGHT = {
+  exteriorWall: { name: 'קיר חוץ', 'אג': 1.75, 'ב': 2.00, 'ד': 2.00 },
+  separationWall: { name: 'קיר הפרדה לחללים סגורים לא מחוממים', 'אג': 1.25, 'ב': 1.50, 'ד': 1.75 },
+  topCeiling: { name: 'תקרה עליונה ותקרה מתחת לחללי גג', 'אג': 2.00, 'ב': 2.50, 'ד': 3.00 },
+  separationCeiling: { name: 'תקרת הפרדה', 'אג': 1.30, 'ב': 1.55, 'ד': 1.70 },
+  separationFloor: { name: 'רצפת הפרדה', 'אג': 1.20, 'ב': 1.45, 'ד': 1.80 },
+  floorOverOpen: { name: 'רצפה מעל חללים פתוחים', 'אג': 1.25, 'ב': 1.50, 'ד': 2.00 },
+  groundFloor: { name: 'רצפה צמודה לקרקע', 'אג': 0.50, 'ב': 0.50, 'ד': 0.50 },
+};
+export function lightRequirement(element, zone) {
+  const row = TABLE3_LIGHT[element];
+  return row[zone === 'א' || zone === 'ג' ? 'אג' : zone];
+}
+
+// טבלה ב-2 בת״י 1045 חלק 0 (כפי שמופיעה בשקף 21 בהרצאה 4)
+export const SURFACE_B2 = {
+  wall: { rsi: 0.13, rse: 0.04, envelope: 0.17, separation: 0.26 },
+  floor: { rsi: 0.10, rse: 0.04, envelope: 0.14, separation: 0.20 },
+  ceiling: { rsi: 0.17, rse: 0.04, envelope: 0.21, separation: 0.34 },
+};
+
+// טבלה 5 (גישה חישובית) וטבלה 6 (גישה תפקודית)
+export const TABLE5 = { 'א': { te: 11.6, tcr: 18.6 }, 'ב': { te: 7.8, tcr: 17.9 }, 'ג': { te: 5.8, tcr: 17.6 }, 'ד': { te: 8.2, tcr: 18.0 } };
+export const TABLE6 = { 'א': { te: 11.6, phi: 0.72 }, 'ב': { te: 7.8, phi: 0.81 }, 'ג': { te: 5.8, phi: 0.75 }, 'ד': { te: 8.2, phi: 0.84 } };
+
+// טבלה 2 – רוחב מרבי של גשר תרמי (ס״מ). a ו-e כמו בציור 2 בתקן. null = אסורים גשרים תרמיים
+export const TABLE2_BRIDGE = {
+  10: { 2: { A_D1: 8, B_C_D2: null }, 3: { A_D1: 9, B_C_D2: null }, 4: { A_D1: 11, B_C_D2: null }, 5: { A_D1: 15, B_C_D2: 5 } },
+  13: { 2: { A_D1: 10, B_C_D2: null }, 3: { A_D1: 11, B_C_D2: null }, 4: { A_D1: 13, B_C_D2: 5 }, 5: { A_D1: 17, B_C_D2: 7 } },
+};
+
+// חומרים כפי שהופיעו בדוגמאות הפתורות בהרצאה 4 (λ ב-W/mK, ρ ב-kg/m³)
+export const MATERIALS = {
+  plaster: { name: 'טיח', lambda: 0.87, rho: 1800 },
+  concrete: { name: 'בטון', lambda: 2.1, rho: 2400 },
+  eps: { name: 'פוליסטירן מוקצף', lambda: 0.0305, rho: 30, insulation: true },
+  xps: { name: 'רנדופאן XPS', lambda: 0.03, rho: 30, insulation: true },
+  f30: { name: 'קלקר F30', lambda: 0.0336, rho: 30, insulation: true },
+  bitumen: { name: 'יריעת איטום ביטומנית', lambda: 0.7, rho: 2100 },
+  tekel: { name: 'בטקל', lambda: 1.0, rho: 1600 },
+  ceramic: { name: 'קרמיקה', lambda: 1.0, rho: 2000 },
+  tit: { name: 'טיט', lambda: 1.4, rho: 2400 },
+  sand: { name: 'חול', lambda: 1.4, rho: 2400 },
+  aac: { name: 'בלוק איטונג (בטון תאי)', lambda: 0.16, rho: 500 },
+};
+
+// אנרגיה ופחמן אגורים (הרצאה 5, שקף 20, מקור: ICE)
+export const EMBODIED = {
+  concrete: { name: 'בטון (1:1.5:3)', mj: 1.11, co2: 0.159, rho: 2400 },
+  concreteBlock: { name: 'בלוק בטון (צפיפות בינונית)', mj: 0.67, co2: 0.074, rho: 1450 },
+  aac: { name: 'בלוק בטון תאי (איטונג)', mj: 3.5, co2: 0.3, rho: 750 },
+  mortar: { name: 'טיח צמנטי (1:3)', mj: 1.4, co2: 0.213, rho: 1800 },
+  steelNew: { name: 'פלדה חדשה', mj: 35.3, co2: 2.75, rho: 7800 },
+  steelRecycled: { name: 'פלדה ממוחזרת', mj: 9.5, co2: 0.43, rho: 7800 },
+  eps: { name: 'פוליסטירן', mj: 45, co2: 1.86, rho: 30 },
+  glassWool: { name: 'צמר זכוכית', mj: 28, co2: 1.35, rho: 25 },
+};
+
+// ───────────────────────── פונקציות חישוב ─────────────────────────
+export const round = (x, n = 3) => Math.round(x * 10 ** n) / 10 ** n;
+
+// r של שכבה: עובי במטרים / λ
+export const layerR = (thicknessCm, lambda) => (thicknessCm / 100) / lambda;
+// מסה ליחידת שטח של שכבה: ρ × עובי (ק״ג/מ״ר)
+export const layerMass = (thicknessCm, rho) => rho * (thicknessCm / 100);
+
+/**
+ * חישוב אלמנט רב-שכבתי.
+ * layers: מסודרות מהצד החיצוני (או הצד הלא-מחומם) לצד הפנימי.
+ * כל שכבה: { name, t (ס״מ), lambda, rho, insulation? }
+ * כלל המסה (ת״י 1045 סעיף 8.2 בחלק 0, שקף 23): שכבות שמחוץ לשכבת הבידוד נספרות ב-50%.
+ */
+export function computeElement(layers, { elementKind = 'wall' } = {}) {
+  const insIdx = layers.findIndex(l => l.insulation);
+  const rows = layers.map((l, i) => {
+    const r = layerR(l.t, l.lambda);
+    const fullMass = layerMass(l.t, l.rho);
+    const outside = insIdx >= 0 && i < insIdx;
+    const mass = outside ? fullMass * 0.5 : fullMass;
+    return { ...l, r, fullMass, mass, halved: outside };
+  });
+  const r = rows.reduce((s, x) => s + x.r, 0);
+  const mass = rows.reduce((s, x) => s + x.mass, 0);
+  const rs = surfaceResistance(elementKind);
+  const R = r + rs;
+  return { rows, r, mass, rs, R, U: 1 / R };
+}
+
+export function surfaceResistance(elementKind = 'wall', separation = false) {
+  if (CONFIG.surfaceMode === 'lecture' && !separation) return 0.17;
+  const row = SURFACE_B2[elementKind] || SURFACE_B2.wall;
+  return separation ? row.separation : row.envelope;
+}
+
+/** הדרישה המזערית מטבלה 1 לפי אלמנט, אזור ומסה */
+export function requiredR(element, zone, mass, { method = CONFIG.requirementMethod, version = CONFIG.table1Version } = {}) {
+  const row = TABLE1[version][element];
+  if (!row) throw new Error('אלמנט לא קיים בטבלה: ' + element);
+  if (!row.masses) return { value: row.values[zone], note: 'הדרישה לא תלויה במסה' };
+  const ms = row.masses, vs = row.values[zone];
+  if (mass >= ms[0]) return { value: vs[0], note: `מסה ≥ ${ms[0]} → ${vs[0]}` };
+  const last = ms.length - 1;
+  if (mass <= ms[last]) return { value: vs[last], note: `מסה ≤ ${ms[last]} → ${vs[last]}` };
+  for (let i = 0; i < last; i++) {
+    const hi = ms[i], lo = ms[i + 1];
+    if (mass <= hi && mass >= lo) {
+      if (mass === hi) return { value: vs[i], note: `מסה = ${hi} → ${vs[i]}` };
+      if (mass === lo) return { value: vs[i + 1], note: `מסה = ${lo} → ${vs[i + 1]}` };
+      if (method === 'step') return { value: vs[i + 1], note: `מסה בין ${lo} ל-${hi}: לוקחים את השורה של ${lo} → ${vs[i + 1]}` };
+      const v = vs[i + 1] + (mass - lo) * (vs[i] - vs[i + 1]) / (hi - lo);
+      return { value: v, note: `ביון ליניארי: ${vs[i + 1]} + (${round(mass, 1)} − ${lo}) × (${vs[i]} − ${vs[i + 1]}) / (${hi} − ${lo}) = ${round(v, 3)}` };
+    }
+  }
+}
+
+/** תוספת לגוון כהה (α ≥ 0.6), סעיף 7.2.9 */
+export function darkColorRequirement(element, zone, baseReq) {
+  if (element === 'topCeiling') return 2.0;
+  if (element === 'exteriorWall') return baseReq + (zone === 'ד' ? 0.5 : 0.3);
+  return baseReq;
+}
+
+/** בדיקת עמידה ואחוז חריגה מעל הדרישה (כמו בשקפים: +60.7%) */
+export function compliance(r, req) {
+  const pct = (r / req - 1) * 100;
+  return { pass: r >= req, pct };
+}
+
+/** עובי בידוד מזערי (ס״מ) כדי לעמוד בדרישה, כשכל שאר השכבות ידועות */
+export function minInsulationThickness(rOtherLayers, req, lambdaIns) {
+  const need = Math.max(0, req - rOtherLayers);
+  return need * lambdaIns * 100;
+}
+
+/** גשרים תרמיים בקיר חוץ – סעיף 7.2.2 (חדרים שאינם חדרי שינה וממ״ד) */
+export function bridgeCheck({ bridgeWidthsCm, bridgeHeightM, wallLengthM, wallHeightM, isBedroom = false }) {
+  if (isBedroom) return { pass: false, reason: 'בחדר שינה ובממ״ד חובה לטפל בכל גשר תרמי (סעיף 10)' };
+  const maxW = Math.max(...bridgeWidthsCm);
+  const area = bridgeWidthsCm.reduce((s, w) => s + (w / 100) * bridgeHeightM, 0);
+  const wallArea = wallLengthM * wallHeightM;
+  const share = area / wallArea * 100;
+  const pass = maxW <= 35 && share <= 15;
+  return { pass, maxW, area, wallArea, share };
+}
+
+/** מספר האנשים בחדר Np – טבלה 7 בגיליון התיקון */
+export function designPersons(areaM2) {
+  if (areaM2 < 8) return 1;
+  if (areaM2 < 12) return 2;
+  if (areaM2 < 16) return 3;
+  return 4;
+}
+
+/** לחץ אדים חלקי בחדר ונקודת טל – גישה תפקודית (סעיף 10.3) */
+export function dewPoint({ zone, areaM2, heightM, thetaI = 20 }) {
+  const { te, phi } = TABLE6[zone];
+  const V = areaM2 * heightM;
+  const Np = designPersons(areaM2);
+  const pSatOut = 610.5 * Math.exp(17.269 * te / (te + 237.3));
+  const pi = phi * pSatOut + (Np * 23.1 * (thetaI + 273)) / (0.5 * V);
+  const L = Math.log(pi / 610.5);
+  const td = pi >= 610.5 ? 237.3 * L / (17.269 - L) : 265.5 * L / (21.875 - L);
+  return { te, phi, V, Np, pSatOut, pi, td };
+}
+
+/** 5281 מאפיין 1.1.1 – אחוז השטחים המושפעים ממערכות פסיביות */
+export function passiveSP({ zone, Sh, Sc, S, noPassiveHeating = false }) {
+  let sp, formula;
+  if (zone === 'ד' || noPassiveHeating) { sp = Sc / S * 100; formula = 'SP = Sc/S × 100'; }
+  else if (zone === 'ג') { sp = (Sh * 0.6 + Sc * 0.4) / S * 100; formula = 'SP = (0.6·Sh + 0.4·Sc)/S × 100'; }
+  else { sp = (Sh * 0.5 + Sc * 0.5) / S * 100; formula = 'SP = (0.5·Sh + 0.5·Sc)/S × 100'; }
+  const points = sp >= 80 ? 4 : sp >= 60 ? 3 : sp >= 40 ? 2 : sp >= 20 ? 1 : 0;
+  return { sp, formula, points };
+}
+
+/** טמפרטורת פני שטח (הרצאה 4 שקף 12): Tsurf = Tout + I·α/h0, ו-h0 = 3.8 + 1.8V (הרצאה 6 שקף 13) */
+export const h0FromWind = V => 3.8 + 1.8 * V;
+export const surfaceTemp = ({ Tout, I, alpha, h0 }) => Tout + I * alpha / h0;
+
+/** קיבול חום נפחי C = ρ·cp */
+export const volumetricHeatCapacity = (rho, cp) => rho * cp;
+
+/** אנרגיה ופחמן אגורים למ״ר קיר */
+export function embodiedPerM2(layers) { // layers: [{key, t (ס״מ)}]
+  return layers.reduce((acc, { key, t }) => {
+    const m = EMBODIED[key];
+    const kg = m.rho * t / 100;
+    acc.kg += kg; acc.mj += kg * m.mj; acc.co2 += kg * m.co2;
+    acc.rows.push({ name: m.name, kg, mj: kg * m.mj, co2: kg * m.co2 });
+    return acc;
+  }, { kg: 0, mj: 0, co2: 0, rows: [] });
+}
+
+/** דירוג כוכבים לפי ת״י 5281 */
+export function starRating(score, type = 'new') {
+  const th = type === 'new' ? [55, 65, 75, 83, 90] : [40, 50, 60, 68, 75];
+  let stars = 0; th.forEach((t, i) => { if (score >= t) stars = i + 1; });
+  return { stars, thresholds: th };
+}
+
+// ───────────────────────── מחולל תרגילים ─────────────────────────
+const rnd = (arr) => arr[Math.floor(Math.random() * arr.length)];
+const rint = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+
+/** בונה תרגיל קיר חוץ מבטון עם בידוד חיצוני או פנימי (כמו הדוגמאות בהרצאה 4) */
+export function genWallExercise(seedOpts = {}) {
+  const zone = seedOpts.zone || rnd(ZONES);
+  const ext = seedOpts.position ? seedOpts.position === 'external' : Math.random() < 0.5;
+  const tConc = seedOpts.tConc || rnd([15, 18, 20, 25]);
+  const tIns = seedOpts.tIns || rnd([2, 3, 4, 5, 6]);
+  const ins = seedOpts.ins || rnd(['eps', 'xps']);
+  const P = MATERIALS.plaster, C = MATERIALS.concrete, I = MATERIALS[ins];
+  const layers = ext
+    ? [{ ...P, t: 2 }, { ...I, t: tIns }, { ...C, t: tConc }, { ...P, t: 2 }]
+    : [{ ...P, t: 2 }, { ...C, t: tConc }, { ...I, t: tIns }, { ...P, t: 2 }];
+  const res = computeElement(layers, { elementKind: 'wall' });
+  const req = requiredR('exteriorWall', zone, res.mass);
+  const comp = compliance(res.r, req.value);
+  const steps = [
+    'לכל שכבה: r = d/λ (העובי במטרים), ומסה = ρ × d',
+    ...res.rows.map(x => `${x.name}: r = ${x.t / 100}/${x.lambda} = ${round(x.r)} | מסה = ${x.rho}×${x.t / 100} = ${round(x.fullMass, 1)}${x.halved ? ` × 0.5 = ${round(x.mass, 1)} (מחוץ לבידוד)` : ''}`),
+    `Σr = ${round(res.r, 2)}  |  מסה ליחידת שטח = ${round(res.mass, 0)} ק״ג/מ״ר`,
+    `דרישה מטבלה 1 (קיר חוץ, אזור ${zone}): ${req.note}`,
+    `${comp.pass ? 'עומד' : 'לא עומד'} בדרישה: ${round(res.r, 2)} ${comp.pass ? '≥' : '<'} ${round(req.value, 2)} (${comp.pct >= 0 ? '+' : ''}${round(comp.pct, 1)}%)`,
+    `R = r + ${res.rs} = ${round(res.R, 2)}  |  U = 1/R = ${round(res.U, 2)}`,
+  ];
+  return {
+    type: 'wall', zone, position: ext ? 'external' : 'internal', layers: res.rows,
+    prompt: `קיר חוץ מבטון באזור אקלים ${zone}, בידוד ${ext ? 'חיצוני' : 'פנימי'}. השכבות מבחוץ פנימה: ${layers.map(l => `${l.name} ${l.t} ס״מ`).join(', ')}. חשבו את המסה ליחידת שטח, את r, R ו-U, ובדקו עמידה בת״י 1045 חלק 1.`,
+    answers: { mass: res.mass, r: res.r, R: res.R, U: res.U, req: req.value, pass: comp.pass, pct: comp.pct },
+    tolerance: { mass: 0.03, r: 0.02, R: 0.02, U: 0.02, req: 0.02, pct: 0.05 },
+    steps,
+  };
+}
+
+/** עובי בידוד מזערי */
+export function genMinThicknessExercise() {
+  const zone = rnd(ZONES); const tConc = rnd([15, 20, 25]);
+  const I = MATERIALS.eps, P = MATERIALS.plaster, C = MATERIALS.concrete;
+  const rOther = layerR(2, P.lambda) * 2 + layerR(tConc, C.lambda);
+  const mass = layerMass(2, P.rho) * 0.5 + layerMass(tConc, C.rho) + layerMass(2, P.rho); // בידוד חיצוני
+  const req = requiredR('exteriorWall', zone, mass);
+  const t = minInsulationThickness(rOther, req.value, I.lambda);
+  return {
+    type: 'minThickness', zone,
+    prompt: `קיר חוץ: טיח 2 ס״מ, בידוד פוליסטירן (λ=${I.lambda}), בטון ${tConc} ס״מ, טיח 2 ס״מ, בידוד חיצוני, אזור ${zone}. מהו עובי הבידוד המזערי שנדרש? (מסת הבידוד זניחה)`,
+    answers: { tMinCm: t, req: req.value, mass },
+    tolerance: { tMinCm: 0.05 },
+    steps: [
+      `מסה ≈ ${round(mass, 0)} ק״ג/מ״ר (הטיח החיצוני ב-50%) → דרישה: ${req.note}`,
+      `r של שאר השכבות = ${round(rOther)}`,
+      `r נדרש מהבידוד = ${round(req.value, 3)} − ${round(rOther)} = ${round(req.value - rOther)}`,
+      `d = r × λ = ${round(req.value - rOther)} × ${I.lambda} = ${round(t / 100, 4)} מ׳ = ${round(t, 2)} ס״מ → מעגלים כלפי מעלה לעובי מסחרי`,
+    ],
+  };
+}
+
+export function genDewPointExercise() {
+  const zone = rnd(ZONES); const area = rnd([7, 9, 10, 12, 14, 16]); const h = rnd([2.5, 2.6, 2.7]);
+  const d = dewPoint({ zone, areaM2: area, heightM: h });
+  return {
+    type: 'dewPoint', zone,
+    prompt: `חדר שינה באזור ${zone}, שטח רצפה נטו ${area} מ״ר, גובה נטו ${h} מ׳, טמפרטורת פנים 20°C. חשבו את לחץ האדים החלקי ואת טמפרטורת הטל (גישה תפקודית).`,
+    answers: { V: d.V, Np: d.Np, pi: d.pi, td: d.td },
+    tolerance: { pi: 0.02, td: 0.02 },
+    steps: [
+      `טבלה 6: θe = ${d.te}°C, φe = ${d.phi}`,
+      `V = ${area} × ${h} = ${round(d.V, 2)} מ״ק; טבלה 7: Np = ${d.Np}`,
+      `610.5·e^(17.269·${d.te}/(${d.te}+237.3)) = ${round(d.pSatOut, 1)} Pa`,
+      `pi = ${d.phi}×${round(d.pSatOut, 1)} + ${d.Np}×23.1×293/(0.5×${round(d.V, 2)}) = ${round(d.pi, 0)} Pa`,
+      `θd = 237.3·ln(pi/610.5) / (17.269 − ln(pi/610.5)) = ${round(d.td, 2)}°C`,
+      'הגשר עומד בדרישה אם θsi,min ≥ θd',
+    ],
+  };
+}
+
+export function genSPExercise() {
+  const zone = rnd(ZONES); const S = rnd([800, 1000, 1200, 1500]);
+  const Sh = Math.round(S * (0.2 + Math.random() * 0.5)); const Sc = Math.round(S * (0.2 + Math.random() * 0.6));
+  const r = passiveSP({ zone, Sh, Sc, S });
+  return {
+    type: 'sp5281', zone,
+    prompt: `בניין באזור ${zone}: שטח עיקרי ${S} מ״ר, שטחים מחוממים פסיבית ${Sh} מ״ר, שטחים מקוררים פסיבית ${Sc} מ״ר. חשבו SP ואת הניקוד במאפיין 1.1.1.`,
+    answers: { sp: r.sp, points: r.points }, tolerance: { sp: 0.01 },
+    steps: [r.formula, `SP = ${round(r.sp, 1)}%`, 'מדרג: 20%→1, 40%→2, 60%→3, 80%→4', `ניקוד: ${r.points}`],
+  };
+}
+
+export function genSurfaceTempExercise() {
+  const Tout = rint(25, 38), I = rnd([600, 700, 800, 900]), alpha = rnd([0.2, 0.3, 0.5, 0.7, 0.9]), V = rnd([1, 2, 3, 4]);
+  const h0 = h0FromWind(V); const Ts = surfaceTemp({ Tout, I, alpha, h0 });
+  return {
+    type: 'surfaceTemp',
+    prompt: `טמפרטורת אוויר ${Tout}°C, קרינה ${I} W/m², מקדם בליעה α=${alpha}, מהירות רוח ${V} m/s. חשבו את טמפרטורת פני השטח.`,
+    answers: { h0, Ts }, tolerance: { Ts: 0.01 },
+    steps: [`h0 = 3.8 + 1.8×${V} = ${round(h0, 2)}`, `Tsurf = ${Tout} + ${I}×${alpha}/${round(h0, 2)} = ${round(Ts, 1)}°C`],
+  };
+}
+
+export function genEmbodiedExercise() {
+  const tC = rnd([15, 20, 25]), tI = rnd([3, 5, 8]);
+  const res = embodiedPerM2([{ key: 'concrete', t: tC }, { key: 'eps', t: tI }]);
+  return {
+    type: 'embodied',
+    prompt: `חשבו את האנרגיה והפחמן האגורים למ״ר של קיר: בטון ${tC} ס״מ + פוליסטירן ${tI} ס״מ (נתוני ICE מהרצאה 5).`,
+    answers: { mj: res.mj, co2: res.co2 }, tolerance: { mj: 0.02, co2: 0.02 },
+    steps: res.rows.map(r => `${r.name}: ${round(r.kg, 1)} ק״ג → ${round(r.mj, 1)} MJ, ${round(r.co2, 2)} kgCO₂`).concat(`סה״כ: ${round(res.mj, 0)} MJ/m², ${round(res.co2, 1)} kgCO₂/m²`),
+  };
+}
+
+export function genBridgeExercise() {
+  const n = rint(2, 4); const widths = Array.from({ length: n }, () => rnd([20, 25, 30, 35, 40]));
+  const L = rnd([4, 5, 6]), H = 2.8;
+  const r = bridgeCheck({ bridgeWidthsCm: widths, bridgeHeightM: H, wallLengthM: L, wallHeightM: H });
+  return {
+    type: 'bridge',
+    prompt: `קיר חוץ בסלון (לא חדר שינה), ${L}×${H} מ׳, עם עמודי בטון לא מבודדים ברוחב ${widths.join(', ')} ס״מ לכל גובה הקיר. האם מותר להשאיר את הגשרים ללא טיפול?`,
+    answers: { pass: r.pass, share: r.share }, tolerance: { share: 0.02 },
+    steps: [`רוחב מרבי ${r.maxW} ס״מ (מותר עד 35)`, `שטח גשרים = ${round(r.area, 2)} מ״ר; שטח קיר = ${round(r.wallArea, 2)} מ״ר → ${round(r.share, 1)}% (מותר עד 15%)`, r.pass ? 'מותר' : 'אסור – צריך לטפל בגשרים'],
+  };
+}
+
+export const GENERATORS = {
+  wall: genWallExercise, minThickness: genMinThicknessExercise, dewPoint: genDewPointExercise,
+  sp5281: genSPExercise, surfaceTemp: genSurfaceTempExercise, embodied: genEmbodiedExercise, bridge: genBridgeExercise,
+};
+
+/** בדיקת תשובה מספרית עם סובלנות יחסית */
+export function checkAnswer(user, correct, relTol = 0.02) {
+  if (typeof correct === 'boolean') return user === correct;
+  const u = Number(String(user).replace(',', '.'));
+  if (!isFinite(u)) return false;
+  if (correct === 0) return Math.abs(u) < 1e-3;
+  return Math.abs(u - correct) / Math.abs(correct) <= relTol;
+}
+// ==ENGINE END==
+
+// ───────────────────────── האפליקציה ─────────────────────────
+{
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const app = $('#app');
+const hdrExtra = $('#hdr-extra');
+
+const RAW_Q = JSON.parse($('#questions-data').textContent).questions;
+const QUESTIONS = RAW_Q.filter(q => Array.isArray(q.options) && Number.isInteger(q.answer) && q.answer >= 0 && q.answer < q.options.length);
+if (QUESTIONS.length !== RAW_Q.length) console.warn('שאלות לא תקינות סוננו:', RAW_Q.length - QUESTIONS.length);
+const QBYID = new Map(QUESTIONS.map(q => [q.id, q]));
+const TOPICS = [...new Set(QUESTIONS.map(q => q.topic))];
+const EXAM_DATE = new Date(2026, 11, 21);
+
+// ── אחסון ──
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* מצב פרטי או מכסה מלאה */ } },
+  del(k) { try { localStorage.removeItem(k); } catch {} },
+};
+const K = { progress: 'gq_progress_v1', settings: 'gq_settings_v1', exam: 'gq_exam_v1', calc: 'gq_calc_v1', wall: 'gq_wall_v1' };
+let progress = store.get(K.progress, {}) || {};
+if (typeof progress !== 'object') progress = {};
+
+const DEFAULTS = { table1Version: '2019', requirementMethod: 'interpolate', surfaceMode: 'lecture', examMinutes: 60 };
+const ALLOWED = { table1Version: ['2019', '2021'], requirementMethod: ['interpolate', 'step'], surfaceMode: ['lecture', 'tableB2'] };
+let settings = { ...DEFAULTS, ...(store.get(K.settings, {}) || {}) };
+for (const [k, vals] of Object.entries(ALLOWED)) if (!vals.includes(settings[k])) settings[k] = DEFAULTS[k];
+if (!(settings.examMinutes >= 1 && settings.examMinutes <= 300)) settings.examMinutes = 60;
+function applySettings() {
+  CONFIG.table1Version = settings.table1Version;
+  CONFIG.requirementMethod = settings.requirementMethod;
+  CONFIG.surfaceMode = settings.surfaceMode;
+}
+applySettings();
+
+function record(id, ok) {
+  const p = progress[id] || { c: 0, w: 0, s: 0, m: false };
+  if (ok) { p.c++; p.s++; if (p.m && p.s >= 2) p.m = false; }
+  else { p.w++; p.s = 0; p.m = true; }
+  progress[id] = p; store.set(K.progress, progress);
+  return p;
+}
+const mistakeIds = () => QUESTIONS.filter(q => progress[q.id]?.m).map(q => q.id);
+function topicStats(topic) {
+  const qs = topic ? QUESTIONS.filter(q => q.topic === topic) : QUESTIONS;
+  let c = 0, w = 0, seen = 0;
+  for (const q of qs) { const p = progress[q.id]; if (p) { c += p.c; w += p.w; if (p.c + p.w) seen++; } }
+  return { total: qs.length, c, w, seen, pct: c + w ? Math.round(c / (c + w) * 100) : null };
+}
+
+// ── עזרים ──
+const esc = s => String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+// רצפים של מספרים, נוסחאות ואותיות לטיניות/יווניות נעטפים ב-<bdi dir="ltr"> כדי שלא יתהפכו בתוך טקסט עברי
+const RUN = /[A-Za-z0-9Ͱ-Ͽ√Σ(][^֐-׿\n:;|]*[A-Za-z0-9Ͱ-Ͽ)%°²³₂]|[A-Za-z0-9Ͱ-Ͽ]/g;
+function fmt(s) {
+  s = String(s); let out = '', last = 0, m;
+  const re = new RegExp(RUN.source, 'g');
+  while ((m = re.exec(s))) {
+    let t = m[0];
+    // סוגריים שהזוג שלהם נמצא בטקסט העברי, למשל "(סעיף 7.2.11)", נשארים מחוץ לבידוד: חותכים את הרצף בסוגר הלא מאוזן הראשון
+    const open = []; let bad = -1;
+    for (let k = 0; k < t.length; k++) {
+      if (t[k] === '(') open.push(k);
+      else if (t[k] === ')') { if (open.length) open.pop(); else { bad = k; break; } }
+    }
+    if (bad < 0 && open.length) bad = open[0];
+    if (bad === 0) { re.lastIndex = m.index + 1; continue; }
+    if (bad > 0) {
+      t = t.slice(0, bad).replace(/[^A-Za-z0-9Ͱ-Ͽ)%°²³₂]+$/, '');
+      re.lastIndex = m.index + bad;
+    }
+    if (!t || !/[A-Za-z0-9Ͱ-Ͽ]/.test(t)) continue;
+    out += esc(s.slice(last, m.index)) + `<bdi dir="ltr">${esc(t)}</bdi>`; last = m.index + t.length;
+  }
+  return out + esc(s.slice(last));
+}
+const ltr = s => `<bdi dir="ltr">${esc(s)}</bdi>`;
+function fmtNum(v) {
+  if (typeof v === 'boolean') return v ? 'כן' : 'לא';
+  if (!isFinite(v)) return String(v);
+  if (Number.isInteger(v)) return String(v);
+  const a = Math.abs(v);
+  return String(round(v, a >= 100 ? 1 : a >= 10 ? 2 : 3));
+}
+function shuffle(arr) { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+const range = n => Array.from({ length: n }, (_, i) => i);
+const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+
+// ── ניתוב ──
+let keyHandler = null, cleanup = null;
+const ROUTES = {};
+function route() {
+  if (cleanup) { try { cleanup(); } catch {} cleanup = null; }
+  keyHandler = null; hdrExtra.textContent = '';
+  const [name, ...rest] = (location.hash.slice(1) || 'home').split('/');
+  const fn = ROUTES[name] || ROUTES.home;
+  fn(rest.length ? decodeURIComponent(rest.join('/')) : undefined);
+  const navName = ({ mistakes: 'practice', wall: 'calc', settings: 'home' })[name] || (ROUTES[name] ? name : 'home');
+  $$('nav.bottom a').forEach(a => { const on = a.dataset.nav === navName; a.classList.toggle('on', on); on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); });
+  window.scrollTo(0, 0);
+  if (exam && !exam.done) updateExamHeader();
+}
+window.addEventListener('hashchange', route);
+document.addEventListener('keydown', e => {
+  if (!keyHandler || e.ctrlKey || e.metaKey || e.altKey) return;
+  const tag = document.activeElement?.tagName;
+  if (['INPUT', 'SELECT', 'TEXTAREA'].includes(tag)) return;
+  if (e.key === 'Enter' && ['BUTTON', 'A'].includes(tag)) return; // הכפתור עצמו יטפל
+  keyHandler(e);
+});
+
+// ───────────────────────── בית ─────────────────────────
+ROUTES.home = () => {
+  const now = new Date();
+  const t0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const days = Math.round((EXAM_DATE - t0) / 86400000);
+  const cd = days > 1 ? `<div class="big">${ltr(days)} ימים</div><div>נשארו לבוחן · יום שני ${ltr('21.12.2026')}</div>`
+    : days === 1 ? `<div class="big">מחר!</div><div>הבוחן ביום שני ${ltr('21.12.2026')}</div>`
+    : days === 0 ? `<div class="big">היום!</div><div>בהצלחה בבוחן 🍀</div>`
+    : `<div class="big">הבוחן עבר</div><div>אפשר להמשיך לתרגל</div>`;
+  const all = topicStats();
+  const nm = mistakeIds().length;
+  app.innerHTML = `
+    <section class="card countdown" aria-label="ספירה לאחור">${cd}</section>
+    <section class="card">
+      <h2 style="margin-top:0">הצלחה לפי נושא</h2>
+      ${TOPICS.map((t, i) => { const s = topicStats(t); return `
+        <a class="topic-row" href="#practice/${i}">
+          <div class="head"><strong>${fmt(t)}</strong><span>${s.pct == null ? '<span class="muted">עוד לא תרגלת</span>' : `${ltr(s.pct + '%')}`}</span></div>
+          <div class="bar" role="img" aria-label="${s.pct ?? 0} אחוז הצלחה"><span style="width:${s.pct ?? 0}%"></span></div>
+          <div class="small muted">נענו ${ltr(s.seen + '/' + s.total)} שאלות</div>
+        </a>`; }).join('')}
+      <p class="small muted" style="margin-bottom:0">סה״כ: ${all.pct == null ? 'אין עדיין תשובות' : `${ltr(all.pct + '%')} הצלחה, ${ltr(all.c)} נכונות ו-${ltr(all.w)} שגויות`}</p>
+    </section>
+    <section class="grid2" aria-label="מצבי תרגול">
+      <a class="menu-btn" href="#practice"><strong>תרגול אמריקאי</strong><span>לפי נושא, עם הסבר ומקור</span></a>
+      <a class="menu-btn" href="#exam"><strong>מבחן מדומה</strong><span>15 שאלות + 2 תרגילים, עם טיימר${exam && !exam.done ? ' · בתהליך' : ''}</span></a>
+      <a class="menu-btn" href="#mistakes"><strong>חזרה על טעויות</strong><span>${nm ? `${ltr(nm)} שאלות ברשימה` : 'אין טעויות כרגע'}</span></a>
+      <a class="menu-btn" href="#calc"><strong>תרגילי חישוב</strong><span>מספרים אקראיים ופתרון מלא</span></a>
+      <a class="menu-btn" href="#wall"><strong>מחשבון קיר</strong><span>בדיקת פתרון שעשית ביד</span></a>
+      <a class="menu-btn" href="#formulas"><strong>נוסחאות וטבלאות</strong><span>ת״י 1045, 5281 ועוד</span></a>
+      <a class="menu-btn" href="#settings"><strong>הגדרות</strong><span>גרסת טבלה, ביון, התנגדות פנית</span></a>
+    </section>`;
+};
+
+// ───────────────────────── שאלה אמריקאית ─────────────────────────
+function optionsHtml(q, perm, chosen, reveal) {
+  return perm.map((orig, i) => {
+    let cls = '', badge = String(i + 1), sr = '';
+    if (reveal) {
+      if (orig === q.answer) { cls = 'correct'; badge = '✓'; sr = ' (התשובה הנכונה)'; }
+      else if (i === chosen) { cls = 'wrong'; badge = '✗'; sr = ' (התשובה שלך, שגויה)'; }
+    } else if (i === chosen) cls = 'selected';
+    return `<button type="button" class="opt ${cls}" data-i="${i}" ${reveal ? 'disabled' : ''} aria-pressed="${i === chosen}">
+      <span class="badge" aria-hidden="true">${badge}</span><span class="txt">${fmt(q.options[orig])}<span class="vh">${sr}</span></span></button>`;
+  }).join('');
+}
+
+function mcqSession({ ids, mode, backHref, backLabel, title }) {
+  const st = { ids: shuffle(ids), pos: 0, ok: 0, bad: 0, perm: null, chosen: null, note: '' };
+  function newQ() { const q = QBYID.get(st.ids[st.pos]); st.perm = shuffle(range(q.options.length)); st.chosen = null; st.note = ''; draw(); }
+  function draw() {
+    if (st.pos >= st.ids.length) return summary();
+    const q = QBYID.get(st.ids[st.pos]);
+    const answered = st.chosen != null;
+    const ok = answered && st.perm[st.chosen] === q.answer;
+    app.innerHTML = `
+      <div class="toolbar"><a class="btn ghost" href="${backHref}">→ ${backLabel}</a>
+        <span class="muted small">שאלה ${ltr((st.pos + 1) + '/' + st.ids.length)} · ✓ ${ltr(st.ok)} · ✗ ${ltr(st.bad)}</span></div>
+      <div class="progress"><span style="width:${st.pos / st.ids.length * 100}%"></span></div>
+      <article class="card">
+        <div class="row"><span class="tag">${fmt(q.topic)}</span>${title ? `<span class="tag">${esc(title)}</span>` : ''}</div>
+        <h2 class="qtext" id="qtext">${fmt(q.question)}</h2>
+        <div class="options" role="group" aria-labelledby="qtext">${optionsHtml(q, st.perm, st.chosen, answered)}</div>
+        ${answered ? `
+          <div class="feedback ${ok ? 'ok' : 'bad'}" role="status">${ok ? '✓ נכון!' : `✗ לא נכון. התשובה הנכונה: ${fmt(q.options[q.answer])}`}</div>
+          <p class="explain">${fmt(q.explanation)}</p>
+          <p class="source">מקור: ${fmt(q.source)}</p>
+          ${st.note ? `<p class="small" style="margin:8px 0 0">${st.note}</p>` : ''}`
+        : `<p class="hint">אפשר לענות גם במקשים <span class="kbd">1</span>–<span class="kbd">${q.options.length}</span></p>`}
+      </article>
+      ${answered ? `<button class="btn primary block" id="next">${st.pos + 1 < st.ids.length ? 'לשאלה הבאה' : 'סיום הסבב'} <span class="small">(Enter)</span></button>` : ''}`;
+    $$('.opt', app).forEach(b => b.addEventListener('click', () => answer(+b.dataset.i)));
+    const nb = $('#next'); if (nb) { nb.addEventListener('click', next); nb.focus({ preventScroll: true }); }
+  }
+  function answer(i) {
+    if (st.chosen != null) return;
+    const q = QBYID.get(st.ids[st.pos]);
+    st.chosen = i;
+    const ok = st.perm[i] === q.answer;
+    ok ? st.ok++ : st.bad++;
+    const before = progress[q.id]?.m;
+    const p = record(q.id, ok);
+    if (mode === 'mistakes' || before) {
+      st.note = !ok ? 'השאלה נשארת ברשימת הטעויות.'
+        : p.m ? `✓ תשובה נכונה ראשונה ברצף. עוד אחת והשאלה יוצאת מרשימת הטעויות.`
+        : '🎉 שתי תשובות נכונות ברצף: השאלה יצאה מרשימת הטעויות.';
+    }
+    draw();
+  }
+  function next() { st.pos++; if (st.pos < st.ids.length) newQ(); else summary(); }
+  function summary() {
+    keyHandler = null;
+    const n = st.ok + st.bad;
+    const left = mistakeIds().length;
+    app.innerHTML = `
+      <div class="toolbar"><a class="btn ghost" href="${backHref}">→ ${backLabel}</a></div>
+      <section class="card">
+        <h1>סיימת את הסבב</h1>
+        <p class="score">${ltr(n ? Math.round(st.ok / n * 100) + '%' : '—')}</p>
+        <p>${ltr(st.ok)} נכונות ו-${ltr(st.bad)} שגויות מתוך ${ltr(n)}.</p>
+        ${mode === 'mistakes' ? `<p>${left ? `נשארו ${ltr(left)} שאלות ברשימת הטעויות.` : 'רשימת הטעויות ריקה 🎉'}</p>` : ''}
+        <div class="row">
+          ${mode === 'mistakes' ? (left ? '<button class="btn primary" id="again">סבב נוסף על הטעויות</button>' : '')
+            : '<button class="btn primary" id="again">סבב נוסף (בסדר חדש)</button>'}
+          <a class="btn" href="#home">לדף הבית</a>
+        </div>
+      </section>`;
+    $('#again')?.addEventListener('click', () => {
+      st.ids = shuffle(mode === 'mistakes' ? mistakeIds() : st.ids); st.pos = 0; st.ok = 0; st.bad = 0;
+      keyHandler = onKey; newQ();
+    });
+  }
+  function onKey(e) {
+    if (st.pos >= st.ids.length) return;
+    const q = QBYID.get(st.ids[st.pos]);
+    const n = parseInt(e.key, 10);
+    if (n >= 1 && n <= q.options.length && st.chosen == null) { e.preventDefault(); answer(n - 1); }
+    else if (e.key === 'Enter' && st.chosen != null) { e.preventDefault(); next(); }
+  }
+  keyHandler = onKey;
+  if (!st.ids.length) return summary();
+  newQ();
+}
+
+ROUTES.practice = arg => {
+  if (arg === undefined) {
+    app.innerHTML = `
+      <h1>תרגול אמריקאי</h1>
+      <p class="muted">בוחרים נושא ומקבלים שאלה אחת בכל פעם. השאלות והתשובות מעורבבות בכל סבב.</p>
+      <section class="card">
+        ${TOPICS.map((t, i) => { const s = topicStats(t); return `
+          <a class="topic-row" href="#practice/${i}">
+            <div class="head"><strong>${fmt(t)}</strong><span class="muted small">${ltr(s.total)} שאלות</span></div>
+            <div class="bar"><span style="width:${s.pct ?? 0}%"></span></div>
+            <div class="small muted">${s.pct == null ? 'עוד לא תרגלת' : `${ltr(s.pct + '%')} הצלחה · נענו ${ltr(s.seen + '/' + s.total)}`}</div>
+          </a>`; }).join('')}
+        <a class="topic-row" href="#practice/all"><div class="head"><strong>כל הנושאים יחד</strong><span class="muted small">${ltr(QUESTIONS.length)} שאלות</span></div></a>
+      </section>
+      <a class="btn block" href="#mistakes">חזרה על טעויות (${ltr(mistakeIds().length)})</a>`;
+    return;
+  }
+  const topic = arg === 'all' ? null : TOPICS[+arg];
+  if (arg !== 'all' && topic === undefined) { location.hash = '#practice'; return; }
+  mcqSession({ ids: QUESTIONS.filter(q => !topic || q.topic === topic).map(q => q.id), mode: 'practice', backHref: '#practice', backLabel: 'נושאים' });
+};
+
+ROUTES.mistakes = () => {
+  const ids = mistakeIds();
+  if (!ids.length) {
+    app.innerHTML = `<h1>חזרה על טעויות</h1>
+      <section class="card"><p>אין כרגע שאלות ברשימת הטעויות 🎉</p>
+      <p class="muted small">כל שאלה שטועים בה נכנסת לכאן, ויוצאת אחרי שעונים עליה נכון פעמיים ברצף.</p>
+      <a class="btn primary" href="#practice">לתרגול לפי נושא</a></section>`;
+    return;
+  }
+  mcqSession({ ids, mode: 'mistakes', backHref: '#home', backLabel: 'בית', title: 'חזרה על טעויות' });
+};
+
+// ───────────────────────── שדות תרגילי חישוב ─────────────────────────
+const CALC_TYPES = {
+  wall: { name: 'קיר חוץ: מסה, r, R, U ועמידה', fields: [
+    ['mass', 'מסה ליחידת שטח', 'ק״ג/מ״ר'], ['r', 'Σr (בלי התנגדויות השטח)', 'm²K/W'], ['R', 'R', 'm²K/W'], ['U', 'U', 'W/m²K'],
+    ['req', 'דרישה מטבלה 1', 'm²K/W'], ['pass', 'עומד בדרישה?', '', 'bool'], ['pct', 'אחוז מעל הדרישה (שלילי אם מתחת)', '%', 'neg']] },
+  minThickness: { name: 'עובי בידוד מזערי', fields: [['tMinCm', 'עובי בידוד מזערי (לפני עיגול)', 'ס״מ']] },
+  dewPoint: { name: 'נקודת טל (גישה תפקודית)', fields: [['pi', 'לחץ אדים חלקי pi', 'Pa'], ['td', 'טמפרטורת הטל θd', '°C', 'neg']] },
+  sp5281: { name: 'ת״י 5281: אחוז SP', fields: [['sp', 'SP', '%'], ['points', 'ניקוד במאפיין 1.1.1', 'נק׳']] },
+  surfaceTemp: { name: 'טמפרטורת פני שטח', fields: [['h0', 'h0', 'W/m²K'], ['Ts', 'Tsurf', '°C', 'neg']] },
+  embodied: { name: 'אנרגיה ופחמן אגורים', fields: [['mj', 'אנרגיה אגורה', 'MJ/m²'], ['co2', 'פחמן אגור', 'kgCO₂/m²']] },
+  bridge: { name: 'גשרים תרמיים בקיר חוץ', fields: [['share', 'שטח הגשרים מתוך שטח הקיר', '%'], ['pass', 'מותר להשאיר בלי טיפול?', '', 'bool']] },
+};
+const fieldsOf = ex => (CALC_TYPES[ex.type]?.fields || Object.keys(ex.tolerance).map(k => [k, k, ''])).filter(f => f[0] in ex.answers);
+
+function checkFields(ex, inputs) {
+  const out = {};
+  for (const [key, , , kind] of fieldsOf(ex)) {
+    const v = inputs[key];
+    if (v == null || String(v).trim() === '') { out[key] = false; continue; }
+    out[key] = kind === 'bool' ? checkAnswer(v === 'yes', ex.answers[key]) : checkAnswer(v, ex.answers[key], ex.tolerance[key] ?? 0.02);
+  }
+  return out;
+}
+
+function fieldsHtml(ex, inputs, results, showCorrect, idPrefix = 'f') {
+  return `<div class="fields">${fieldsOf(ex).map(([key, label, unit, kind]) => {
+    const id = `${idPrefix}-${key}`;
+    const v = inputs[key] ?? '';
+    const r = results ? results[key] : null;
+    const cls = results ? (r ? 'ok' : 'bad') : '';
+    const control = kind === 'bool'
+      ? `<select id="${id}" data-key="${key}" class="${cls}"><option value="">בחרו…</option><option value="yes" ${v === 'yes' ? 'selected' : ''}>כן</option><option value="no" ${v === 'no' ? 'selected' : ''}>לא</option></select>`
+      : `<input type="text" id="${id}" data-key="${key}" class="${cls}" dir="ltr" autocomplete="off" ${kind === 'neg' ? 'inputmode="text"' : 'inputmode="decimal"'} value="${esc(v)}" placeholder="?">`;
+    const res = results ? `<div class="res ${r ? 'ok' : 'bad'}">${r ? '✓ נכון' : '✗ לא נכון'}${showCorrect || r ? ` · הערך הנכון: ${ltr(fmtNum(ex.answers[key]))}` : ''}</div>`
+      : showCorrect ? `<div class="res">הערך הנכון: ${ltr(fmtNum(ex.answers[key]))}</div>` : '';
+    return `<div class="field"><label for="${id}">${fmt(label)} ${unit ? `<span class="unit">${ltr("[" + unit + "]")}</span>` : ''}</label>${control}${res}</div>`;
+  }).join('')}</div>`;
+}
+
+function wallTable(ex, reveal) {
+  const rows = ex.layers;
+  const q = '<span class="muted">?</span>';
+  const tot = rows.reduce((a, x) => ({ m: a.m + x.mass, r: a.r + x.r }), { m: 0, r: 0 });
+  return `<div class="table-wrap"><table>
+    <thead><tr><th>שכבה (מבחוץ פנימה)</th><th class="num">d [cm]</th><th class="num">λ [W/mK]</th><th class="num">ρ [kg/m³]</th><th>משקל אפקטיבי [ק״ג/מ״ר]</th><th class="num">r [m²K/W]</th></tr></thead>
+    <tbody>${rows.map(x => `<tr><td>${fmt(x.name)}${x.insulation ? ' <span class="tag">בידוד</span>' : ''}</td><td class="num">${x.t}</td><td class="num">${x.lambda}</td><td class="num">${x.rho}</td>
+      <td class="num">${reveal ? `${round(x.mass, 1)}${x.halved ? ` <span class="muted small">(50% מ-${round(x.fullMass, 1)})</span>` : ''}` : q}</td><td class="num">${reveal ? round(x.r, 3) : q}</td></tr>`).join('')}
+      ${reveal ? `<tr class="sum"><td>סה״כ</td><td></td><td></td><td></td><td class="num">${round(tot.m, 1)}</td><td class="num">${round(tot.r, 3)}</td></tr>` : ''}
+    </tbody></table></div>
+    <p class="caption">שכבות שמחוץ לשכבת הבידוד נספרות במסה ב-50%. הטבלה נגללת לרוחב.</p>`;
+}
+
+function exerciseBody(ex, reveal) {
+  return `<p style="margin-top:0">${fmt(ex.prompt)}</p>${ex.type === 'wall' && ex.layers ? wallTable(ex, reveal) : ''}`;
+}
+const stepsHtml = ex => `<ol class="steps">${ex.steps.map(s => `<li>${fmt(s)}</li>`).join('')}</ol>`;
+
+// ───────────────────────── תרגילי חישוב ─────────────────────────
+let calcState = { type: (store.get(K.calc, {}) || {}).type || 'wall', ex: null, inputs: {}, results: null, showSol: false };
+if (!CALC_TYPES[calcState.type]) calcState.type = 'wall';
+
+ROUTES.calc = () => {
+  const draw = () => {
+    const s = calcState;
+    app.innerHTML = `
+      <div class="toolbar"><h1 style="margin:0">תרגילי חישוב</h1><a class="btn ghost" href="#wall">מחשבון קיר ←</a></div>
+      <p class="muted small" style="margin-top:0">בוחרים סוג ולוחצים ״תרגיל חדש״. המספרים אקראיים. התשובה נבדקת עם סובלנות יחסית קטנה.</p>
+      <div class="chips" role="radiogroup" aria-label="סוג תרגיל">
+        ${Object.entries(CALC_TYPES).map(([k, t]) => `<button type="button" class="chip ${k === s.type ? 'on' : ''}" role="radio" aria-checked="${k === s.type}" data-type="${k}">${fmt(t.name)}</button>`).join('')}
+      </div>
+      <button class="btn primary block" id="newEx" style="margin-top:12px">תרגיל חדש</button>
+      ${s.ex ? `
+        <article class="card">
+          <span class="tag">${fmt(CALC_TYPES[s.ex.type]?.name || s.ex.type)}</span>
+          <div style="margin-top:10px">${exerciseBody(s.ex, s.showSol)}</div>
+          <form id="exForm" novalidate>
+            ${fieldsHtml(s.ex, s.inputs, s.results, s.showSol)}
+            <div class="row" style="margin-top:14px">
+              <button class="btn primary" type="submit">בדוק</button>
+              <button class="btn" type="button" id="sol">${s.showSol ? 'הסתר פתרון' : 'הצג פתרון'}</button>
+            </div>
+          </form>
+          ${s.results ? (() => { const vals = Object.values(s.results); const n = vals.filter(Boolean).length;
+            return `<div class="feedback ${n === vals.length ? 'ok' : 'bad'}" role="status">${n === vals.length ? '✓' : '✗'} ${ltr(n + '/' + vals.length)} ערכים נכונים</div>`; })() : ''}
+          ${s.showSol ? `<h3>פתרון מלא</h3>${stepsHtml(s.ex)}` : ''}
+        </article>` : '<p class="muted" style="margin-top:16px">עוד לא נוצר תרגיל.</p>'}`;
+    $$('.chip', app).forEach(b => b.addEventListener('click', () => { calcState.type = b.dataset.type; store.set(K.calc, { type: calcState.type }); newEx(); }));
+    $('#newEx').addEventListener('click', newEx);
+    const form = $('#exForm');
+    if (form) {
+      form.addEventListener('input', e => { if (e.target.dataset.key) s.inputs[e.target.dataset.key] = e.target.value; });
+      form.addEventListener('change', e => { if (e.target.dataset.key) s.inputs[e.target.dataset.key] = e.target.value; });
+      form.addEventListener('submit', e => { e.preventDefault(); s.results = checkFields(s.ex, s.inputs); draw(); $('.feedback', app)?.scrollIntoView({ block: 'nearest' }); });
+      $('#sol').addEventListener('click', () => { s.showSol = !s.showSol; draw(); });
+    }
+  };
+  const newEx = () => { calcState = { ...calcState, ex: GENERATORS[calcState.type](), inputs: {}, results: null, showSol: false }; draw(); };
+  draw();
+};
+
+// ───────────────────────── מבחן מדומה ─────────────────────────
+let exam = store.get(K.exam, null);
+if (exam && !(Array.isArray(exam.items) && exam.items.every(it => it.kind === 'calc' ? it.ex : QBYID.has(it.id)))) exam = null;
+let examTimer = null;
+const saveExam = () => exam ? store.set(K.exam, exam) : store.del(K.exam);
+const fmtTime = ms => { const s = Math.max(0, Math.ceil(ms / 1000)); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), ss = s % 60;
+  return (h ? h + ':' + String(m).padStart(2, '0') : String(m)) + ':' + String(ss).padStart(2, '0'); };
+
+function createExam(minutes) {
+  let mcq = [];
+  TOPICS.forEach(t => mcq.push(...shuffle(QUESTIONS.filter(q => q.topic === t)).slice(0, Math.ceil(15 / TOPICS.length))));
+  mcq = shuffle(mcq).slice(0, 15);
+  if (mcq.length < 15) mcq.push(...shuffle(QUESTIONS.filter(q => !mcq.includes(q))).slice(0, 15 - mcq.length));
+  const others = Object.keys(GENERATORS).filter(k => k !== 'wall');
+  exam = {
+    items: [...mcq.map(q => ({ kind: 'mcq', id: q.id, perm: shuffle(range(q.options.length)), chosen: null })),
+      { kind: 'calc', ex: GENERATORS.wall(), inputs: {} }, { kind: 'calc', ex: GENERATORS[pick(others)](), inputs: {} }],
+    pos: 0, start: Date.now(), end: Date.now() + minutes * 60000, minutes, done: false,
+  };
+  saveExam(); startExamTimer();
+}
+function startExamTimer() {
+  clearInterval(examTimer);
+  examTimer = setInterval(() => {
+    if (!exam || exam.done) { clearInterval(examTimer); hdrExtra.textContent = ''; return; }
+    if (Date.now() >= exam.end) { finishExam(true); return; }
+    updateExamHeader();
+  }, 1000);
+}
+function updateExamHeader() {
+  if (!exam || exam.done) return;
+  const left = exam.end - Date.now();
+  hdrExtra.innerHTML = `<a href="#exam" style="color:#fff;text-decoration:none" aria-label="זמן שנותר במבחן"><span class="timer ${left < 5 * 60000 ? 'low' : ''}">⏱ ${ltr(fmtTime(left))}</span></a>`;
+}
+function itemAnswered(it) { return it.kind === 'mcq' ? it.chosen != null : Object.values(it.inputs).some(v => String(v).trim() !== ''); }
+function finishExam(auto = false) {
+  if (!exam || exam.done) return;
+  exam.done = true; exam.finishedAt = Math.min(Date.now(), exam.end); exam.auto = auto;
+  let total = 0;
+  for (const it of exam.items) {
+    if (it.kind === 'mcq') {
+      const q = QBYID.get(it.id);
+      it.ok = it.chosen != null && it.perm[it.chosen] === q.answer;
+      if (it.chosen != null) record(q.id, it.ok);
+      total += it.ok ? 1 : 0;
+    } else {
+      it.results = checkFields(it.ex, it.inputs);
+      const v = Object.values(it.results); it.score = v.length ? v.filter(Boolean).length / v.length : 0;
+      total += it.score;
+    }
+  }
+  exam.score = total / exam.items.length * 100;
+  saveExam(); clearInterval(examTimer); hdrExtra.textContent = '';
+  if ((location.hash.slice(1) || 'home').startsWith('exam')) ROUTES.exam();
+  else if (auto) alert('הזמן של המבחן המדומה נגמר. התוצאות מחכות במסך ״מבחן״.');
+}
+
+ROUTES.exam = () => {
+  if (!exam) return examSetup();
+  if (exam.done) return examResults();
+  if (Date.now() >= exam.end) return finishExam(true);
+  startExamTimer(); updateExamHeader();
+  const draw = () => {
+    const it = exam.items[exam.pos], n = exam.items.length;
+    const answeredCount = exam.items.filter(itemAnswered).length;
+    let body;
+    if (it.kind === 'mcq') {
+      const q = QBYID.get(it.id);
+      body = `<span class="tag">שאלה אמריקאית</span><h2 class="qtext" id="qtext">${fmt(q.question)}</h2>
+        <div class="options" role="group" aria-labelledby="qtext">${optionsHtml(q, it.perm, it.chosen, false)}</div>
+        <p class="hint">מקשים <span class="kbd">1</span>–<span class="kbd">${q.options.length}</span> לבחירה, <span class="kbd">Enter</span> לשאלה הבאה. הציון וההסברים יוצגו בסוף.</p>`;
+    } else {
+      body = `<span class="tag">תרגיל חישוב · ${fmt(CALC_TYPES[it.ex.type]?.name || '')}</span><div style="margin-top:10px">${exerciseBody(it.ex, false)}</div>
+        <form id="exForm" novalidate>${fieldsHtml(it.ex, it.inputs, null, false, 'e' + exam.pos)}</form>
+        <p class="hint">כל ערך נכון שווה חלק יחסי מהתרגיל.</p>`;
+    }
+    app.innerHTML = `
+      <div class="toolbar"><h1 style="margin:0">מבחן מדומה</h1><span class="muted small">נענו ${ltr(answeredCount + '/' + n)}</span></div>
+      <nav class="chips" aria-label="מעבר בין שאלות">${exam.items.map((x, i) => `<button type="button" class="chip ${itemAnswered(x) ? 'done' : ''} ${i === exam.pos ? 'cur' : ''}" data-go="${i}" aria-label="שאלה ${i + 1}${itemAnswered(x) ? ', נענתה' : ''}" ${i === exam.pos ? 'aria-current="step"' : ''}>${i + 1}${x.kind === 'calc' ? '∑' : ''}</button>`).join('')}</nav>
+      <article class="card"><div class="muted small">שאלה ${ltr((exam.pos + 1) + '/' + n)}</div>${body}</article>
+      <div class="grid2" style="grid-template-columns:1fr 1fr">
+        <button class="btn" id="prev" ${exam.pos === 0 ? 'disabled' : ''}>→ הקודמת</button>
+        <button class="btn" id="nextq" ${exam.pos === n - 1 ? 'disabled' : ''}>הבאה ←</button>
+      </div>
+      <button class="btn primary block" id="finish" style="margin-top:10px">סיום והגשה</button>
+      <button class="btn ghost block danger" id="abort" style="margin-top:6px">ביטול המבחן</button>`;
+    $$('.opt', app).forEach(b => b.addEventListener('click', () => { it.chosen = +b.dataset.i; saveExam(); draw(); }));
+    $$('[data-go]', app).forEach(b => b.addEventListener('click', () => go(+b.dataset.go)));
+    $('#prev').addEventListener('click', () => go(exam.pos - 1));
+    $('#nextq').addEventListener('click', () => go(exam.pos + 1));
+    $('#finish').addEventListener('click', () => {
+      const un = exam.items.filter(x => !itemAnswered(x)).length;
+      if (confirm(un ? `יש ${un} שאלות שלא נענו. להגיש בכל זאת?` : 'להגיש את המבחן?')) finishExam(false);
+    });
+    $('#abort').addEventListener('click', () => { if (confirm('לבטל את המבחן? התשובות לא יישמרו.')) { exam = null; saveExam(); clearInterval(examTimer); hdrExtra.textContent = ''; ROUTES.exam(); } });
+    const form = $('#exForm');
+    if (form) {
+      const upd = e => { if (e.target.dataset.key) { it.inputs[e.target.dataset.key] = e.target.value; saveExam(); } };
+      form.addEventListener('input', upd); form.addEventListener('change', upd);
+      form.addEventListener('submit', e => e.preventDefault());
+    }
+  };
+  const go = i => { if (i < 0 || i >= exam.items.length) return; exam.pos = i; saveExam(); draw(); window.scrollTo(0, 0); };
+  keyHandler = e => {
+    const it = exam.items[exam.pos];
+    const n = parseInt(e.key, 10);
+    if (it.kind === 'mcq' && n >= 1 && n <= it.perm.length) { e.preventDefault(); it.chosen = n - 1; saveExam(); draw(); }
+    else if (e.key === 'Enter') { e.preventDefault(); go(exam.pos + 1); }
+  };
+  draw();
+};
+
+function examSetup() {
+  app.innerHTML = `
+    <h1>מבחן מדומה</h1>
+    <section class="card">
+      <p style="margin-top:0">${ltr(15)} שאלות אמריקאיות מכל הנושאים (3 מכל נושא) ועוד 2 תרגילי חישוב: תרגיל קיר לפי ת״י 1045 ותרגיל נוסף אקראי.</p>
+      <p>הציון וההסברים מוצגים רק בסוף. כשהזמן נגמר, המבחן מוגש אוטומטית.</p>
+      <label class="lab" for="mins">משך המבחן (דקות)</label>
+      <input type="number" id="mins" min="1" max="300" step="1" inputmode="numeric" value="${settings.examMinutes}" style="max-width:160px">
+      <button class="btn primary block" id="start" style="margin-top:14px">התחלת מבחן</button>
+    </section>`;
+  $('#start').addEventListener('click', () => {
+    const m = Math.round(+$('#mins').value);
+    const minutes = m >= 1 && m <= 300 ? m : 60;
+    settings.examMinutes = minutes; store.set(K.settings, settings);
+    createExam(minutes); ROUTES.exam();
+  });
+}
+
+function examResults() {
+  const mcq = exam.items.filter(x => x.kind === 'mcq'), calc = exam.items.filter(x => x.kind === 'calc');
+  const used = Math.round((exam.finishedAt - exam.start) / 60000);
+  app.innerHTML = `
+    <h1>תוצאות המבחן המדומה</h1>
+    <section class="card">
+      <p class="score">${ltr(Math.round(exam.score) + '%')}</p>
+      <p>${exam.auto ? 'הזמן נגמר והמבחן הוגש אוטומטית. ' : ''}שאלות אמריקאיות: ${ltr(mcq.filter(x => x.ok).length + '/' + mcq.length)} · תרגילי חישוב: ${ltr(round(calc.reduce((s, x) => s + x.score, 0), 2) + '/' + calc.length)} · זמן: ${ltr(used)} מתוך ${ltr(exam.minutes)} דקות</p>
+      <p class="small muted">כל פריט שווה חלק שווה מהציון. בתרגיל חישוב כל ערך נכון שווה חלק יחסי. שאלות שטעית בהן נוספו לרשימת הטעויות.</p>
+      <div class="row"><button class="btn primary" id="newExam">מבחן חדש</button><a class="btn" href="#mistakes">חזרה על טעויות</a></div>
+    </section>
+    <h2>פירוט</h2>
+    ${exam.items.map((it, i) => {
+      if (it.kind === 'mcq') {
+        const q = QBYID.get(it.id);
+        return `<article class="card review ${it.ok ? 'ok' : 'bad'}">
+          <div class="row"><strong>${ltr(i + 1)}.</strong><span class="tag">${fmt(q.topic)}</span><span class="${it.ok ? 'pass' : 'fail'}">${it.ok ? '✓ נכון' : it.chosen == null ? '✗ לא נענתה' : '✗ שגוי'}</span></div>
+          <h3>${fmt(q.question)}</h3>
+          <div class="options">${optionsHtml(q, it.perm, it.chosen, true)}</div>
+          <p class="explain">${fmt(q.explanation)}</p><p class="source">מקור: ${fmt(q.source)}</p></article>`;
+      }
+      return `<article class="card review ${it.score === 1 ? 'ok' : 'bad'}">
+        <div class="row"><strong>${ltr(i + 1)}.</strong><span class="tag">${fmt(CALC_TYPES[it.ex.type]?.name || '')}</span><span class="${it.score === 1 ? 'pass' : 'fail'}">${ltr(Math.round(it.score * 100) + '%')}</span></div>
+        <div style="margin-top:8px">${exerciseBody(it.ex, true)}</div>
+        ${resultTable(it)}
+        <h3>פתרון מלא</h3>${stepsHtml(it.ex)}</article>`;
+    }).join('')}`;
+  $('#newExam').addEventListener('click', () => { exam = null; saveExam(); ROUTES.exam(); });
+}
+function resultTable(it) {
+  return `<div class="table-wrap"><table><thead><tr><th>ערך</th><th>התשובה שלך</th><th>נכון</th><th></th></tr></thead><tbody>
+    ${fieldsOf(it.ex).map(([key, label, unit, kind]) => { const v = it.inputs[key]; const shown = v == null || v === '' ? '—' : kind === 'bool' ? (v === 'yes' ? 'כן' : 'לא') : v;
+      return `<tr><td>${fmt(label)}${unit ? ` <span class="muted small">${ltr("[" + unit + "]")}</span>` : ''}</td><td class="num">${esc(shown)}</td><td class="num">${esc(fmtNum(it.ex.answers[key]))}</td><td class="${it.results[key] ? 'pass' : 'fail'}">${it.results[key] ? '✓' : '✗'}</td></tr>`; }).join('')}
+    </tbody></table></div>`;
+}
+
+// ───────────────────────── מחשבון קיר חופשי ─────────────────────────
+const kindOf = el => /floor/i.test(el) ? 'floor' : /ceiling/i.test(el) ? 'ceiling' : 'wall';
+const defaultWall = () => ({
+  element: 'exteriorWall', zone: 'ב', dark: false,
+  layers: [['plaster', 2], ['eps', 3], ['concrete', 20], ['plaster', 2]].map(([k, t]) => ({ mat: k, name: MATERIALS[k].name, t, lambda: MATERIALS[k].lambda, rho: MATERIALS[k].rho, insulation: !!MATERIALS[k].insulation })),
+});
+let wall = store.get(K.wall, null);
+if (!wall || !Array.isArray(wall.layers)) wall = defaultWall();
+
+ROUTES.wall = () => {
+  const save = () => store.set(K.wall, wall);
+  const elements = () => TABLE1[CONFIG.table1Version];
+  const num = v => { const x = Number(String(v).replace(',', '.')); return isFinite(x) ? x : NaN; };
+  const draw = () => {
+    if (!elements()[wall.element]) wall.element = 'exteriorWall';
+    app.innerHTML = `
+      <div class="toolbar"><h1 style="margin:0">מחשבון קיר חופשי</h1><a class="btn ghost" href="#calc">→ תרגילים</a></div>
+      <p class="muted small" style="margin-top:0">מסדרים את השכבות מבחוץ (או מהצד הלא מחומם) פנימה. סמנו את שכבת הבידוד: שכבות שלפניה נספרות במסה ב-50%. טבלה 1 לפי גרסת ${ltr(CONFIG.table1Version)} (ניתן לשנות בהגדרות).</p>
+      <section class="card">
+        <div class="grid2">
+          <div><label class="lab" for="el">אלמנט</label><select id="el">${Object.entries(elements()).map(([k, v]) => `<option value="${k}" ${k === wall.element ? 'selected' : ''}>${esc(v.name)}</option>`).join('')}</select></div>
+          <div><label class="lab" for="zone">אזור אקלים</label><select id="zone">${ZONES.map(z => `<option ${z === wall.zone ? 'selected' : ''}>${z}</option>`).join('')}</select></div>
+        </div>
+        <label class="chk"><input type="checkbox" id="dark" ${wall.dark ? 'checked' : ''}> גוון כהה (α ≥ ${ltr('0.6')}, סעיף 7.2.9)</label>
+      </section>
+      <h2>שכבות</h2>
+      <div id="layers">${wall.layers.map((l, i) => `
+        <div class="layer" data-i="${i}">
+          <div class="lhead"><strong>שכבה ${ltr(i + 1)}${i === 0 ? ' <span class="muted small">(חוץ)</span>' : i === wall.layers.length - 1 ? ' <span class="muted small">(פנים)</span>' : ''}</strong>
+            <span class="row" style="gap:4px">
+              <button type="button" class="btn ghost" data-act="up" aria-label="הזזת שכבה ${i + 1} החוצה" ${i === 0 ? 'disabled' : ''}>▲</button>
+              <button type="button" class="btn ghost" data-act="down" aria-label="הזזת שכבה ${i + 1} פנימה" ${i === wall.layers.length - 1 ? 'disabled' : ''}>▼</button>
+              <button type="button" class="btn ghost danger" data-act="del" aria-label="מחיקת שכבה ${i + 1}">✕</button>
+            </span></div>
+          <label class="lab" for="m${i}">חומר</label>
+          <select id="m${i}" data-f="mat">${Object.entries(MATERIALS).map(([k, m]) => `<option value="${k}" ${k === l.mat ? 'selected' : ''}>${esc(m.name)}</option>`).join('')}<option value="custom" ${l.mat === 'custom' ? 'selected' : ''}>ערכים ידניים</option></select>
+          <div class="lgrid" style="margin-top:8px">
+            <div><label for="t${i}">עובי [ס״מ]</label><input type="text" inputmode="decimal" dir="ltr" id="t${i}" data-f="t" value="${esc(l.t)}"></div>
+            <div><label for="l${i}">${ltr('λ [W/mK]')}</label><input type="text" inputmode="decimal" dir="ltr" id="l${i}" data-f="lambda" value="${esc(l.lambda)}"></div>
+            <div><label for="r${i}">${ltr('ρ [kg/m³]')}</label><input type="text" inputmode="decimal" dir="ltr" id="r${i}" data-f="rho" value="${esc(l.rho)}"></div>
+          </div>
+          <label class="chk"><input type="checkbox" data-f="insulation" ${l.insulation ? 'checked' : ''}> שכבת בידוד</label>
+        </div>`).join('')}</div>
+      <div class="row"><button class="btn" id="add">+ הוספת שכבה</button><button class="btn ghost" id="reset">איפוס לדוגמה מההרצאה</button></div>
+      <h2>תוצאה</h2>
+      <div id="out"></div>`;
+    bind(); compute();
+  };
+  const compute = () => {
+    const out = $('#out');
+    const layers = wall.layers.map(l => ({ name: l.name, t: num(l.t), lambda: num(l.lambda), rho: num(l.rho), insulation: !!l.insulation }));
+    const bad = layers.findIndex(l => !(l.t > 0) || !(l.lambda > 0) || !(l.rho >= 0));
+    if (!layers.length) { out.innerHTML = '<p class="muted">הוסיפו לפחות שכבה אחת.</p>'; return; }
+    if (bad >= 0) { out.innerHTML = `<p class="fail">בשכבה ${ltr(bad + 1)} חסר ערך או שהוא לא תקין (עובי ו-λ חייבים להיות גדולים מ-0).</p>`; return; }
+    const res = computeElement(layers, { elementKind: kindOf(wall.element) });
+    const req = requiredR(wall.element, wall.zone, res.mass);
+    const reqV = wall.dark ? darkColorRequirement(wall.element, wall.zone, req.value) : req.value;
+    const comp = compliance(res.r, reqV);
+    out.innerHTML = `
+      <div class="table-wrap"><table><thead><tr><th>שכבה</th><th class="num">d [cm]</th><th class="num">λ</th><th class="num">ρ</th><th>משקל אפקטיבי</th><th class="num">r</th></tr></thead><tbody>
+        ${res.rows.map(x => `<tr><td>${fmt(x.name)}${x.insulation ? ' <span class="tag">בידוד</span>' : ''}</td><td class="num">${x.t}</td><td class="num">${x.lambda}</td><td class="num">${x.rho}</td><td class="num">${round(x.mass, 1)}${x.halved ? ' <span class="muted small">(50%)</span>' : ''}</td><td class="num">${round(x.r, 3)}</td></tr>`).join('')}
+        <tr class="sum"><td>סה״כ</td><td></td><td></td><td></td><td class="num">${round(res.mass, 1)}</td><td class="num">${round(res.r, 3)}</td></tr>
+      </tbody></table></div>
+      <div class="stats">
+        <div class="stat"><div class="k">מסה [ק״ג/מ״ר]</div><div class="v">${ltr(round(res.mass, 1))}</div></div>
+        <div class="stat"><div class="k">Σr</div><div class="v">${ltr(round(res.r, 3))}</div></div>
+        <div class="stat"><div class="k">R = Σr + ${ltr(res.rs)}</div><div class="v">${ltr(round(res.R, 3))}</div></div>
+        <div class="stat"><div class="k">U = 1/R</div><div class="v">${ltr(round(res.U, 3))}</div></div>
+        <div class="stat"><div class="k">דרישה</div><div class="v">${ltr(round(reqV, 3))}</div></div>
+        <div class="stat"><div class="k">עמידה</div><div class="v ${comp.pass ? 'pass' : 'fail'}">${comp.pass ? '✓ עומד' : '✗ לא עומד'}</div></div>
+        <div class="stat"><div class="k">ביחס לדרישה</div><div class="v ${comp.pass ? 'pass' : 'fail'}">${ltr((comp.pct >= 0 ? '+' : '') + round(comp.pct, 1) + '%')}</div></div>
+      </div>
+      <p class="small muted">${fmt(req.note)}${wall.dark && reqV !== req.value ? ` · גוון כהה: ${fmt(String(round(reqV, 3)))}` : ''} · הבדיקה משווה את Σr (בלי התנגדויות השטח) לדרישה, כמו בדוגמאות בהרצאה.</p>`;
+  };
+  const bind = () => {
+    $('#el').addEventListener('change', e => { wall.element = e.target.value; save(); compute(); });
+    $('#zone').addEventListener('change', e => { wall.zone = e.target.value; save(); compute(); });
+    $('#dark').addEventListener('change', e => { wall.dark = e.target.checked; save(); compute(); });
+    const L = $('#layers');
+    L.addEventListener('input', e => {
+      const box = e.target.closest('.layer'); const f = e.target.dataset.f; if (!box || !f || f === 'mat' || f === 'insulation') return;
+      const l = wall.layers[+box.dataset.i]; l[f] = e.target.value;
+      if ((f === 'lambda' || f === 'rho') && l.mat !== 'custom') { l.mat = 'custom'; box.querySelector('[data-f=mat]').value = 'custom'; }
+      save(); compute();
+    });
+    L.addEventListener('change', e => {
+      const box = e.target.closest('.layer'); const f = e.target.dataset.f; if (!box) return;
+      const l = wall.layers[+box.dataset.i];
+      if (f === 'mat') {
+        l.mat = e.target.value;
+        if (l.mat !== 'custom') { const m = MATERIALS[l.mat]; Object.assign(l, { name: m.name, lambda: m.lambda, rho: m.rho, insulation: !!m.insulation }); }
+        else l.name = 'חומר ידני';
+        save(); draw(); $(`#m${box.dataset.i}`)?.focus();
+      } else if (f === 'insulation') { l.insulation = e.target.checked; save(); compute(); }
+    });
+    L.addEventListener('click', e => {
+      const b = e.target.closest('[data-act]'); if (!b) return;
+      const i = +b.closest('.layer').dataset.i, a = b.dataset.act, ls = wall.layers;
+      if (a === 'up' && i > 0) [ls[i - 1], ls[i]] = [ls[i], ls[i - 1]];
+      if (a === 'down' && i < ls.length - 1) [ls[i + 1], ls[i]] = [ls[i], ls[i + 1]];
+      if (a === 'del') ls.splice(i, 1);
+      save(); draw();
+    });
+    $('#add').addEventListener('click', () => { const m = MATERIALS.plaster; wall.layers.push({ mat: 'plaster', name: m.name, t: 2, lambda: m.lambda, rho: m.rho, insulation: false }); save(); draw(); });
+    $('#reset').addEventListener('click', () => { wall = defaultWall(); save(); draw(); });
+  };
+  draw();
+};
+
+// ───────────────────────── נוסחאות וטבלאות ─────────────────────────
+function table1Html(version) {
+  const T = TABLE1[version];
+  const keys = Object.keys(T).filter(k => !(version === '2021' && k === 'floorOverClosed'));
+  const rows = keys.flatMap(k => {
+    const e = T[k];
+    if (!e.masses) return [`<tr><td>${esc(e.name)}</td><td class="muted">לא תלוי</td>${ZONES.map(z => `<td class="num">${e.values[z].toFixed(2)}</td>`).join('')}</tr>`];
+    return e.masses.map((m, i) => {
+      const lab = i === 0 ? `≥ ${m}` : i === e.masses.length - 1 ? `≤ ${m}` : `${m}`;
+      return `<tr>${i === 0 ? `<td rowspan="${e.masses.length}">${esc(e.name)}</td>` : ''}<td class="num">${lab}</td>${ZONES.map(z => `<td class="num">${e.values[z][i].toFixed(2)}</td>`).join('')}</tr>`;
+    });
+  }).join('');
+  return `<div class="table-wrap"><table><thead><tr><th>אלמנט</th><th>מסה</th>${ZONES.map(z => `<th class="num">${z}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+
+ROUTES.formulas = () => {
+  let t1v = CONFIG.table1Version;
+  // ' ; ' = שורה חדשה, '¦' = מקום מותר לשבירה. בתוך כל חלק הנוסחה לא נשברת
+  const F = (f, d) => `<div class="formula">${f.split(' ; ').map(seg => `<span class="seg">${seg.split('¦').map(p => `<span class="nb">${esc(p.trim())}</span>`).join(' ')}</span>`).join('')}</div>${d ? `<p class="fdesc">${fmt(d)}</p>` : ''}`;
+  const tbl = (head, rows) => `<div class="table-wrap"><table><thead><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td class="${i ? 'num' : ''}">${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  const draw = () => {
+    app.innerHTML = `
+      <h1>נוסחאות וטבלאות</h1>
+      <div class="placeholder"><strong>דף הנוסחאות הרשמי של המרצה</strong><br><span class="small">יתווסף כאן בהמשך.</span></div>
+
+      <section class="card">
+        <h2 style="margin-top:0">בידוד תרמי (ת״י 1045)</h2>
+        ${F('r = d / λ', 'התנגדות תרמית של שכבה. d בעובי במטרים, λ ב-W/mK.')}
+        ${F('R = Σr + 0.17', 'התנגדות כוללת: סכום השכבות ועוד התנגדויות השטח (1/hin + 1/hout). בדוגמאות: 0.17 לכל אלמנט. לפי טבלה ב-2: קיר 0.17, רצפה 0.14, תקרה 0.21.')}
+        ${F('U = 1 / R', 'מקדם מעבר חום [W/m²K].')}
+        ${F('m = ρ · d', 'מסה ליחידת שטח [ק״ג/מ״ר] של שכבה. ρ ב-ק״ג/מ״ק, d במטרים.')}
+        ${F('m_eff =¦Σ (0.5 · m_outside)¦+ Σ m_inside', 'הכלל של 50%: שכבות שמחוץ לשכבת הבידוד נספרות במסה ב-50%.')}
+        ${F('Σr ≥ R_req ; % =¦(Σr / R_req − 1) × 100', 'בדיקת עמידה ואחוז מעל הדרישה, כמו בשקפים (+60.7%).')}
+        ${F('R_req = R_lo +¦(m − m_lo) · (R_hi − R_lo)¦/ (m_hi − m_lo)', 'ביון ליניארי בין שתי שורות מסה בטבלה 1 (הערה ב בתקן).')}
+        ${F('d_min =¦(R_req − Σr_other) · λ_ins', 'עובי בידוד מזערי, ואז מעגלים כלפי מעלה לעובי מסחרי.')}
+        ${F('R_dark = R_req + 0.3 ; R_dark = 2.0', 'גוון כהה (α ≥ 0.6), סעיף 7.2.9: בקיר חוץ מוסיפים 0.3 (באזור ד: 0.5). בתקרה עליונה הדרישה 2.0.')}
+        ${F('b_max ≤ 35 cm ; ΣA_bridge / A_wall ≤ 15%', 'גשרים תרמיים בקיר חוץ שאינו חדר שינה או ממ״ד (סעיף 7.2.2).')}
+      </section>
+
+      <section class="card">
+        <h2 style="margin-top:0">עיבוי ונקודת טל (גישה תפקודית)</h2>
+        ${F('p_sat(θe) =¦610.5 · e^(17.269·θe / (θe + 237.3))', 'לחץ אדים רווי בחוץ [Pa].')}
+        ${F('pi = φe · p_sat(θe)¦+ Np · 23.1 · (θi + 273)¦/ (0.5 · V)', 'לחץ אדים חלקי בחדר. Np מטבלה 7, V נפח החדר [מ״ק], θi = 20°C.')}
+        ${F('θd = 237.3 · ln(pi/610.5)¦/ (17.269 − ln(pi/610.5))', 'טמפרטורת הטל (כש-pi ≥ 610.5). הגשר עומד אם θsi,min ≥ θd.')}
+      </section>
+
+      <section class="card">
+        <h2 style="margin-top:0">חום, קרינה וחומרים</h2>
+        ${F('Tsurf = Tout + I · α / h0', 'טמפרטורת פני שטח (הרצאה 4 שקף 12).')}
+        ${F('h0 = 3.8 + 1.8 · V', 'מקדם מעבר חום חיצוני לפי מהירות הרוח V [m/s] (הרצאה 6 שקף 13).')}
+        ${F('C = ρ · cp', 'קיבול חום נפחי.')}
+        ${F('kg = ρ · d ; MJ = kg · MJ/kg ; CO₂ = kg · kgCO₂/kg', 'אנרגיה ופחמן אגורים למ״ר (נתוני ICE, הרצאה 5).')}
+      </section>
+
+      <section class="card">
+        <h2 style="margin-top:0">ת״י 5281</h2>
+        ${F('SP =¦(0.5·Sh + 0.5·Sc) / S × 100', 'אזורים א ו-ב. מאפיין 1.1.1: אחוז השטחים המושפעים ממערכות פסיביות.')}
+        ${F('SP =¦(0.6·Sh + 0.4·Sc) / S × 100', 'אזור ג.')}
+        ${F('SP = Sc / S × 100', 'אזור ד, וגם כשאין חימום פסיבי.')}
+        ${tbl(['SP', 'ניקוד'], [['20%', 1], ['40%', 2], ['60%', 3], ['80%', 4]].map(([a, b]) => [ltr('≥ ' + a), b]))}
+        <h3>דירוג כוכבים</h3>
+        ${tbl(['כוכבים', 'בניין חדש (נקודות)', 'שיפוץ (נקודות)'], range(5).map(i => [`${'★'.repeat(i + 1)}`, '≥ ' + starRating(0, 'new').thresholds[i], '≥ ' + starRating(0, 'reno').thresholds[i]]))}
+      </section>
+
+      <section class="card">
+        <h2 style="margin-top:0">טבלה 1: ערכי R מזעריים (בנייה רגילה)</h2>
+        <div class="switch" role="radiogroup" aria-label="גרסת טבלה 1">
+          <label><input type="radio" name="t1v" value="2019" ${t1v === '2019' ? 'checked' : ''}> 2019 (השקפים)</label>
+          <label><input type="radio" name="t1v" value="2021" ${t1v === '2021' ? 'checked' : ''}> 2021 (תיקון)</label>
+        </div>
+        ${table1Html(t1v)}
+        <p class="caption">מסה בק״ג/מ״ר, עמודות לפי אזור אקלים (א–ד), ערכים ב-m²K/W. בין שורות מסה: ביון ליניארי (או ״מדרגה״, לפי ההגדרות). התרגילים משתמשים בגרסה ${ltr(CONFIG.table1Version)}.</p>
+
+        <h2>טבלה 3: בנייה קלה (תיקון 2021)</h2>
+        ${tbl(['אלמנט', 'אזורים א, ג', 'אזור ב', 'אזור ד'], Object.values(TABLE3_LIGHT).map(r => [esc(r.name), r['אג'].toFixed(2), r['ב'].toFixed(2), r['ד'].toFixed(2)]))}
+
+        <h2>טבלה ב-2: התנגדויות שטח (ת״י 1045 חלק 0)</h2>
+        ${tbl(['אלמנט', 'Rsi', 'Rse', 'מעטפת', 'הפרדה'], [['קיר', 'wall'], ['רצפה', 'floor'], ['תקרה', 'ceiling']].map(([n, k]) => [n, SURFACE_B2[k].rsi, SURFACE_B2[k].rse, SURFACE_B2[k].envelope, SURFACE_B2[k].separation]))}
+
+        <h2>טבלה 5: גישה חישובית</h2>
+        ${tbl(['אזור', 'θe [°C]', 'θcr [°C]'], ZONES.map(z => [z, TABLE5[z].te, TABLE5[z].tcr]))}
+
+        <h2>טבלה 6: גישה תפקודית</h2>
+        ${tbl(['אזור', 'θe [°C]', 'φe'], ZONES.map(z => [z, TABLE6[z].te, TABLE6[z].phi]))}
+
+        <h2>טבלה 7: מספר אנשים בחדר Np</h2>
+        ${tbl(['שטח רצפה נטו [מ״ר]', 'Np'], [['פחות מ-8', 1], ['8 עד פחות מ-12', 2], ['12 עד פחות מ-16', 3], ['16 ומעלה', 4]])}
+
+        <h2>טבלה 2: רוחב מרבי של גשר תרמי [ס״מ]</h2>
+        ${tbl(['a [ס״מ]', 'e [ס״מ]', 'A, D1', 'B, C, D2'], Object.entries(TABLE2_BRIDGE).flatMap(([a, rows]) => Object.entries(rows).map(([e, v]) => [a, e, v.A_D1 ?? 'אסור', v.B_C_D2 ?? 'אסור'])))}
+      </section>
+
+      <section class="card">
+        <h2 style="margin-top:0">חומרים מהדוגמאות בהרצאה 4</h2>
+        ${tbl(['חומר', 'λ [W/mK]', 'ρ [kg/m³]'], Object.values(MATERIALS).map(m => [esc(m.name) + (m.insulation ? ' <span class="tag">בידוד</span>' : ''), m.lambda, m.rho]))}
+        <h2>אנרגיה ופחמן אגורים (ICE, הרצאה 5)</h2>
+        ${tbl(['חומר', 'MJ/kg', 'kgCO₂/kg', 'ρ [kg/m³]'], Object.values(EMBODIED).map(m => [esc(m.name), m.mj, m.co2, m.rho]))}
+      </section>`;
+    $$('input[name=t1v]', app).forEach(r => r.addEventListener('change', () => { t1v = r.value; const y = window.scrollY; draw(); window.scrollTo(0, y); }));
+  };
+  draw();
+};
+
+// ───────────────────────── הגדרות ─────────────────────────
+ROUTES.settings = () => {
+  const sw = (key, title, desc, opts) => `
+    <section class="card">
+      <h2 style="margin-top:0">${title}</h2>
+      <p class="small muted" style="margin:0">${desc}</p>
+      <div class="switch" role="radiogroup" aria-label="${esc(title)}">
+        ${opts.map(([v, l]) => `<label><input type="radio" name="${key}" value="${v}" ${settings[key] === v ? 'checked' : ''}> ${l}</label>`).join('')}
+      </div>
+    </section>`;
+  const s = topicStats();
+  app.innerHTML = `
+    <h1>הגדרות</h1>
+    <p class="muted small" style="margin-top:0">המתגים משנים את <bdi dir="ltr">CONFIG</bdi> במנוע החישוב. הם משפיעים על תרגילים חדשים, על מחשבון הקיר ועל המבחן המדומה.</p>
+    ${sw('table1Version', 'גרסת טבלה 1', 'בשקפים ובדוגמאות הפתורות משתמשים בגרסת 2019. גיליון התיקון מ-2021 משנה כמה ערכים (למשל רצפה מעל חלל סגור באזור ג: 0.80 → 1.00) ומוסיף תקרת ורצפת הפרדה.', [['2019', '2019 (כמו בשקפים)'], ['2021', '2021 (גיליון התיקון)']])}
+    ${sw('requirementMethod', 'דרישה למסה ביניים', 'כשהמסה נופלת בין שתי שורות בטבלה 1. התקן מורה על ביון ליניארי. בדוגמת הבידוד הפנימי (שקף 39) המרצה לקחה את השורה של המסה הנמוכה: מסה 295 → 0.90.', [['interpolate', 'ביון ליניארי (התקן)'], ['step', '״מדרגה״ (שקף 39)']])}
+    ${sw('surfaceMode', 'התנגדות פנית', 'הערך שמוסיפים ל-Σr כדי לקבל R. בכל הדוגמאות הפתורות 0.17 לכל אלמנט. לפי טבלה ב-2: קיר 0.17, רצפה 0.14, תקרה 0.21.', [['lecture', '0.17 לכל אלמנט'], ['tableB2', 'לפי טבלה ב-2']])}
+    <section class="card">
+      <h2 style="margin-top:0">ההתקדמות שלי</h2>
+      <p class="small">${s.c + s.w ? `${ltr(s.c + s.w)} תשובות נשמרו במכשיר הזה (${ltr(s.pct + '%')} הצלחה), ${ltr(mistakeIds().length)} שאלות ברשימת הטעויות.` : 'עוד לא נשמרו תשובות.'} ההתקדמות נשמרת רק בדפדפן הזה.</p>
+      <button class="btn danger" id="resetP">איפוס ההתקדמות</button>
+    </section>
+    <p class="small muted">${ltr(QUESTIONS.length)} שאלות אמריקאיות · מנוע חישוב לפי ת״י 1045 חלק 1.</p>`;
+  $$('.switch input', app).forEach(r => r.addEventListener('change', () => {
+    settings[r.name] = r.value; store.set(K.settings, settings); applySettings();
+    calcState.ex = null; calcState.results = null;
+  }));
+  $('#resetP').addEventListener('click', () => {
+    if (confirm('למחוק את כל ההתקדמות (תשובות ורשימת טעויות)? אי אפשר לבטל.')) { progress = {}; store.del(K.progress); ROUTES.settings(); }
+  });
+};
+
+// ── התחלה ──
+if (exam && !exam.done) startExamTimer();
+route();
+}
+</script>
+</body>
+</html>
