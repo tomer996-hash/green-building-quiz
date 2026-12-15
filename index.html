@@ -34,7 +34,7 @@ nav button[aria-selected=true]{background:var(--bg);color:var(--ink);opacity:1;f
 </style>
 <header><div class="wrap">
 <h1>בוחן בבנייה ירוקה</h1>
-<p id="count">יום שני, 21 בדצמבר</p>
+<p id="count">יום שלישי, 22 בדצמבר, 09:00</p>
 <nav role="tablist">
 <button role="tab" data-v="home" aria-selected="true">בית</button>
 <button role="tab" data-v="mcq">אמריקאי</button>
@@ -66,7 +66,7 @@ sup .fr{font-size:.8em}
 <main class="wrap">
 <section id="home">
 <div class="grid2">
-<div class="card"><div class="big" id="days">–</div><div>ימים עד הבוחן</div><p class="note">הבוחן ביום שני 21.12. חלק אמריקאי וחלק חישובי, בעיקר מת״י 1045 חלק 1.</p></div>
+<div class="card"><div class="big" id="days">–</div><div>ימים עד הבוחן</div><p class="note">הבוחן ביום שלישי 22.12 בשעה 09:00. חלק אמריקאי וחלק חישובי, בעיקר מת״י 1045 חלק 1.</p></div>
 <div class="card"><h2>מה לתרגל עכשיו</h2><div class="row">
 <button class="pri" data-go="mcq" data-mode="smart">סבב חכם (20 שאלות)</button>
 <button data-go="mcq" data-mode="exam">מבחן מדומה</button>
@@ -3068,9 +3068,10 @@ const save=()=>{try{localStorage.setItem('gb-progress',JSON.stringify(st))}catch
 const box=q=>st[q.id]?(st[q.id].box||1):0; // 0 = חדשה
 
 // ספירה לאחור
-const exam=new Date(2026,11,21),now=new Date();now.setHours(0,0,0,0);
-const days=Math.max(0,Math.round((exam-now)/864e5));$('#days').textContent=days;
-$('#count').textContent=days?`עוד ${days} ימים · יום שני, 21 בדצמבר`:'הבוחן היום, בהצלחה!';
+// הבוחן: יום שלישי 22.12.2026 בשעה 09:00 (שעון מקומי). הימים נספרים לפי תאריך מקומי
+const examAt=new Date(2026,11,22,9,0),exam=new Date(2026,11,22),now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+const days=Math.max(0,Math.round((exam-today)/864e5));$('#days').textContent=days;
+$('#count').textContent=today>exam?'הבוחן עבר. אפשר להמשיך לתרגל':now>=examAt?'הבוחן התחיל. בהצלחה!':days>1?`עוד ${days} ימים · יום שלישי, 22 בדצמבר, 09:00`:days===1?'הבוחן מחר, יום שלישי 22 בדצמבר, בשעה 09:00':'הבוחן היום בשעה 09:00. בהצלחה!';
 
 // ניווט
 const show=v=>{$$('main>section').forEach(s=>s.hidden=s.id!==v);$$('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));if(v==='home')stats();scrollTo(0,0)};
